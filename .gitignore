@@ -1,0 +1,20 @@
+# JetBrains
+.idea
+cmake-build*
+
+# Build
+build
+*.o
+
+# Executables
+*.exe
+!UnpredictaBall.exe
+*.out
+
+# Release
+pong
+craypong
+*.zip
+
+.vscode/*.log
+*.tmp
