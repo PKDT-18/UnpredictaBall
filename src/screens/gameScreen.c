@@ -18,7 +18,16 @@ void UpdateGameScreen()
 
     if (IsKeyPressed(KEY_F3)) showDebug = !showDebug;
 
-    PowerupOrb_Update(&powerupOrb, GetFrameTime());
+    float deltaTime = GetFrameTime();
+
+    PowerupOrb_Update(&powerupOrb, deltaTime);
+
+    Powerup_Update(
+    &powerupSystem,
+    deltaTime,
+    powerupPlayers,
+    &powerupBall
+    );
     
     // Player movement
     float centerX = GetScreenWidth() / 2.0f;
@@ -363,13 +372,61 @@ void DrawGameScreen()
     // Draw power-up orb
     if (powerupOrb.active)
     {
-        Color orbColor = (powerupOrb.type <= EXTENDED_RACKET) ? GREEN : RED;
+    Color orbColor = WHITE;
+    const char *orbSymbol = "?";
 
-        DrawCircleV(
-            powerupOrb.position,
-            powerupOrb.radius,
-            orbColor
-        );
+    switch (powerupOrb.type)
+    {
+        case SPEED_UP:
+            orbColor = SKYBLUE;
+            orbSymbol = "S";
+            break;
+
+        case GHOST_BALL:
+            orbColor = PURPLE;
+            orbSymbol = "G";
+            break;
+
+        case EXTENDED_RACKET:
+            orbColor = GREEN;
+            orbSymbol = "E";
+            break;
+
+        case SLOW_DOWN:
+            orbColor = ORANGE;
+            orbSymbol = "D";
+            break;
+
+        case INVERT_CONTROLS:
+            orbColor = RED;
+            orbSymbol = "I";
+            break;
+
+        case FREEZE:
+            orbColor = BLUE;
+            orbSymbol = "F";
+            break;
+
+        default:
+            break;
+    }
+
+    DrawCircleV(
+        powerupOrb.position,
+        powerupOrb.radius,
+        orbColor
+    );
+
+    int symbolSize = 14;
+    int symbolWidth = MeasureText(orbSymbol, symbolSize);
+
+    DrawText(
+        orbSymbol,
+        (int)powerupOrb.position.x - symbolWidth / 2,
+        (int)powerupOrb.position.y - symbolSize / 2,
+        symbolSize,
+        WHITE
+    );
     }
 
 
