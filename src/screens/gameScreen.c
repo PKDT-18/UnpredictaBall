@@ -313,26 +313,41 @@ void DrawGameScreen()
     // Black background
     ClearBackground(BLACK);
 
+
     // Player labels
     const char *player1Label = "PLAYER 1";
     const char *player2Label = "PLAYER 2";
 
-    DrawText(player1Label, 18, 14, 16, WHITE);
+    int playerLabelSize = (int)(screenHeight * 0.04f);
+
+    if (playerLabelSize < 18)
+        playerLabelSize = 18;
+
+    if (playerLabelSize > 40)
+        playerLabelSize = 40;
+
+    DrawText(
+        player1Label,
+        18, 14,
+        playerLabelSize,
+        WHITE
+    );
 
     DrawText(
         player2Label,
-        screenWidth - MeasureText(player2Label, 16) - 18,
+        screenWidth - MeasureText(player2Label, playerLabelSize) - 18,
         14,
-        16,
+        playerLabelSize,
         WHITE
     );
+
 
     // Scoreboard
     const char *score1 = TextFormat("%d", p1.score);
     const char *score2 = TextFormat("%d", p2.score);
 
-    int scoreSize = 30;
-    int vsSize = 30;
+    int scoreSize = 40;
+    int vsSize = 45;
 
     DrawText(
         score1,

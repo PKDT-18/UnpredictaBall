@@ -50,21 +50,21 @@ void DrawGameOverScreen(void)
     int screenHeight = GetScreenHeight();
 
     const char *title = "GAME OVER!";
-    int titleSize = 48;
+    int titleSize = 120;
 
     DrawText(title,
         screenWidth / 2 - MeasureText(title, titleSize) / 2,
-        screenHeight * 0.08f, titleSize, BLACK);
+        screenHeight * 0.20f, titleSize, BLACK);
 
     const char *winner = (p1.score >= 3)
         ? "PLAYER 1 WINS!"
         : "PLAYER 2 WINS!";
 
-    int winnerSize = 32;
+    int winnerSize = 40;
 
     DrawText(winner,
         screenWidth / 2 - MeasureText(winner, winnerSize) / 2,
-        screenHeight * 0.25f, winnerSize, BLACK);
+        screenHeight * 0.35f, winnerSize, BLACK);
 
     int dividerY = screenHeight * 0.43f;
 
@@ -77,14 +77,14 @@ void DrawGameOverScreen(void)
     DrawCircle(screenWidth * 0.80f, dividerY, 6, BLACK);
 
     const char *scoreTitle = "FINAL SCORE";
-    int scoreTitleSize = 25;
+    int scoreTitleSize = 40;
 
     DrawText(scoreTitle,
         screenWidth / 2 - MeasureText(scoreTitle, scoreTitleSize) / 2,
         screenHeight * 0.50f, scoreTitleSize, BLACK);
 
     const char *finalScore = TextFormat("%d - %d", p1.score, p2.score);
-    int scoreSize = 48;
+    int scoreSize = 60;
 
     DrawText(finalScore,
         screenWidth / 2 - MeasureText(finalScore, scoreSize) / 2,

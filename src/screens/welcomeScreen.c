@@ -22,7 +22,7 @@ void DrawWelcomeScreen(void)
     int screenHeight = GetScreenHeight();
 
     // Main title
-    int titleSize = 55;
+    int titleSize = 80;
 
     DrawText(
         title,
@@ -49,7 +49,7 @@ void DrawWelcomeScreen(void)
     DrawText(
         message,
         screenWidth / 2 - MeasureText(message, messageSize) / 2,
-        screenHeight * 0.60f,
+        screenHeight * 0.65f,
         messageSize,
         DARKGRAY
     );

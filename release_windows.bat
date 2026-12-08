@@ -1,31 +1,49 @@
+
 @echo off
+setlocal
 
-REM Version 1.1
+REM UnpredictaBall - Windows Release Build
 
-set W_RAYLIB_SRC_PATH="..\raylib\src"
+set PROJECT_NAME=UnpredictaBall
+set PROJECT_DIR=%~dp0
+set BUILD_DIR=%PROJECT_DIR%build\%PROJECT_NAME%_win
 
-REM Get current working directory
-set W_PROJECT_NAME=UnpredictaBall
-set W_PROJECT_DIR=%cd%
-set W_BUILD_DIR="build\%W_PROJECT_NAME%_win"
+set PATH=C:\raylib\w64devkit\bin;%PATH%
 
-REM Build raylib for desktop
-cd %W_RAYLIB_SRC_PATH%
-mingw32-make.exe clean
-mingw32-make.exe PLATFORM=PLATFORM_DESKTOP --always-make --jobs
+cd /d "%PROJECT_DIR%"
 
-REM Build project
-cd %W_PROJECT_DIR%
-mingw32-make.exe clean
-mingw32-make.exe PLATFORM=PLATFORM_DESKTOP BUILD_MODE=RELEASE --always-make --jobs
+REM Clean previous build files using Windows commands
+del /Q src\*.o 2>nul
+del /Q src\screens\*.o 2>nul
+del /Q *.o 2>nul
 
+REM Build project in RELEASE mode
+mingw32-make.exe PLATFORM=PLATFORM_DESKTOP BUILD_MODE=RELEASE
 
-REM Recreate build dir
-REM /S remove subdirs and files
-REM /Q quiet, no confirmation
-rd /S /Q %W_BUILD_DIR%
-mkdir %W_BUILD_DIR%
+if errorlevel 1 goto error
 
-REM Move build files and resources to build dir
-move /Y %W_PROJECT_NAME%.exe %W_BUILD_DIR%
-xcopy /E /I /Y resources %W_BUILD_DIR%\resources\
+REM Recreate release directory
+if exist "%BUILD_DIR%" rd /s /q "%BUILD_DIR%"
+mkdir "%BUILD_DIR%"
+
+REM Copy executable and resources
+copy /Y "%PROJECT_DIR%%PROJECT_NAME%.exe" "%BUILD_DIR%\"
+
+if errorlevel 1 goto error
+
+xcopy /E /I /Y "%PROJECT_DIR%resources" "%BUILD_DIR%\resources"
+
+if errorlevel 2 goto error
+
+echo.
+echo Release build completed successfully!
+echo Output: %BUILD_DIR%
+goto end
+
+:error
+echo.
+echo Release build failed. Check the errors above.
+exit /b 1
+
+:end
+endlocal
