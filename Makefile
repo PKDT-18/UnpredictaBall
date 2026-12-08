@@ -252,7 +252,12 @@ endif
 
 # Define library paths containing required libs: LDFLAGS
 #------------------------------------------------------------------------------------------------
-LDFLAGS = -L$(RAYLIB_PATH)/lib -LC:/raylib/raylib/examples/others/external/lib
+
+ifeq ($(PLATFORM_OS),WINDOWS)
+    LDFLAGS = -L$(RAYLIB_PATH)/lib -LC:/raylib/raylib/examples/others/external/lib
+else
+    LDFLAGS = -L$(RAYLIB_PATH)/lib
+endif
 
 ifeq ($(PLATFORM),PLATFORM_DESKTOP)
     ifeq ($(PLATFORM_OS),WINDOWS)
@@ -315,7 +320,7 @@ ifeq ($(PLATFORM),PLATFORM_DESKTOP)
     ifeq ($(PLATFORM_OS),WINDOWS)
         # Libraries for Windows desktop compilation
         # NOTE: WinMM library required to set high-res timer resolution
-        LDLIBS = -lraylib -lglfw3 -lopengl32 -lgdi32 -lwinmm
+        LDLIBS = -lraylib -lopengl32 -lgdi32 -lwinmm
         # Required for physac examples
         LDLIBS += -static -lpthread
     endif
