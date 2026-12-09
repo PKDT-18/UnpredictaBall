@@ -6,11 +6,11 @@ void update_pausescreen()
     if (
         IsKeyPressed(KEY_ESCAPE) ||
         IsGamepadButtonPressed(0, GAMEPAD_BUTTON_MIDDLE_RIGHT) ||
-        (mode == MODE_2PLAYERS &&
+        (mode == mode_2players &&
          IsGamepadButtonPressed(1, GAMEPAD_BUTTON_MIDDLE_RIGHT))
     )
     {
-        screen = SCREEN_GAME;
+        screen = screen_game;
     }
 
     const char *options[] = {
@@ -48,7 +48,7 @@ void update_pausescreen()
         {
             if (i == 0)
             {
-                screen = SCREEN_GAME;
+                screen = screen_game;
             }
             else if (i == 1)
             {
@@ -56,7 +56,7 @@ void update_pausescreen()
             }
             else if (i == 2)
             {
-                screen = SCREEN_MENU;
+                screen = screen_menu;
             }
             else if (i == 3)
             {

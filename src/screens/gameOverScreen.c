@@ -36,7 +36,7 @@ void updategame_overscreen(void)
         if (CheckCollisionPointRec(mousePosition, playAgainButton))
             reset_match();
         else if (CheckCollisionPointRec(mousePosition, mainMenuButton))
-            screen = SCREEN_MENU;
+            screen = screen_menu;
         else if (CheckCollisionPointRec(mousePosition, exitButton))
             CloseWindow();
     }

@@ -10,8 +10,8 @@ void init_game()
     powerup_orb_init(&powerupOrb);
     powerupOrb.spawn_timer = POWERUP_RESPAWN_TIME;
 
-    screen = SCREEN_WELCOME;
-    mode = MODE_2PLAYERS;
+    screen = screen_welcome;
+    mode = mode_2players;
     framesCounter = 1;
 
     showDebug = false;
@@ -97,7 +97,7 @@ void reset_match()
     Powerup_Init(&powerupSystem, powerupPlayers, &powerupBall);
 
     // Start a new match
-    screen = SCREEN_GAME;
+    screen = screen_game;
 }
 
 void update_frame()
@@ -108,11 +108,11 @@ void update_frame()
     }
 
     switch (screen) {
-        case SCREEN_WELCOME:
+        case screen_welcome:
             update_welcomescreen();
             break;
 
-        case SCREEN_MENU:
+        case screen_menu:
             update_menuscreen();
             break;
 
@@ -120,15 +120,15 @@ void update_frame()
             update_how_to_play_screen();
             break;
 
-        case SCREEN_GAME:
+        case screen_game:
             update_gamescreen();
             break;
 
-        case SCREEN_POINT:
+        case screen_point:
             updatepoint_screen();
             break;
 
-        case SCREEN_PAUSE:
+        case screen_pause:
             update_pausescreen();
             break;
 
@@ -144,11 +144,11 @@ void update_frame()
 void draw_frame()
 {
     switch (screen) {
-        case SCREEN_WELCOME:
+        case screen_welcome:
             draw_welcomescreen();
             break;
 
-        case SCREEN_MENU:
+        case screen_menu:
             draw_menuscreen();
             break;
 
@@ -156,16 +156,16 @@ void draw_frame()
             draw_how_to_playScreen();
             break;
 
-        case SCREEN_GAME:
+        case screen_game:
             draw_gamescreen();
             break;
 
-        case SCREEN_POINT:
+        case screen_point:
             draw_gamescreen();
             drawpoint_screen();
             break;
 
-        case SCREEN_PAUSE:
+        case screen_pause:
             draw_gamescreen();
             draw_pausescreen();
             break;

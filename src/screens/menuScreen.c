@@ -85,7 +85,7 @@ void update_menuscreen(void)
         {
             p1.score = 0;
             p2.score = 0;
-            screen = SCREEN_GAME;
+            screen = screen_game;
         }
         else if (CheckCollisionPointRec(mousePosition, exitButton))
             CloseWindow();
@@ -96,7 +96,7 @@ void update_menuscreen(void)
     {
         p1.score = 0;
         p2.score = 0;
-        screen = SCREEN_GAME;
+        screen = screen_game;
     }
 }
 
@@ -205,7 +205,7 @@ void update_how_to_play_screen(void)
          CheckCollisionPointRec(mousePosition, backButton))
     )
     {
-        screen = SCREEN_MENU;
+        screen = screen_menu;
     }
 }
 

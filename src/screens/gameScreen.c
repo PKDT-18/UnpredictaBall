@@ -10,9 +10,9 @@ void update_gamescreen()
     if (
             IsKeyPressed(KEY_ESCAPE) ||
             IsGamepadButtonPressed(0, GAMEPAD_BUTTON_MIDDLE_RIGHT) ||
-            (mode == MODE_2PLAYERS && IsGamepadButtonPressed(1, GAMEPAD_BUTTON_MIDDLE_RIGHT))
+            (mode == mode_2players && IsGamepadButtonPressed(1, GAMEPAD_BUTTON_MIDDLE_RIGHT))
             ) {
-        screen = SCREEN_PAUSE;
+        screen = screen_pause;
         return;
     }
 
@@ -267,7 +267,7 @@ if (p1.colliding) {
         if (p1.score >= 3) {
             screen = SCREEN_game_over;
         } else {
-            screen = SCREEN_POINT;
+            screen = screen_point;
             pauseFrames = POINT_WAIT_FRAME;
         }
 
@@ -287,7 +287,7 @@ if (p1.colliding) {
         if (p2.score >= 3) {
             screen = SCREEN_game_over;
         } else {
-            screen = SCREEN_POINT;
+            screen = screen_point;
             pauseFrames = POINT_WAIT_FRAME;
         }
     }

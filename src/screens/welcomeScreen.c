@@ -5,7 +5,7 @@ void update_welcomescreen(void)
     // Press any key to continue
     if (GetKeyPressed() != 0)
     {
-        screen = SCREEN_MENU;
+        screen = screen_menu;
     }
 }
 
