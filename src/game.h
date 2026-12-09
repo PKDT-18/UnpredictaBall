@@ -4,12 +4,10 @@
 #include "stdbool.h"
 #include "math.h"
 #include "stdio.h"
-
 #include "config.h"
 #include "types.h"
 #include "utils.h"
 #include "screens/welcomeScreen.h"
-
 #include "powerup.h"
 
 //--------------------------------------------------
@@ -22,17 +20,17 @@ extern int frames_counter;
 extern bool show_debug;
 extern int pause_frames;
 
-// players
+// Players
 extern PLAYER p1, p2;
 
-// ball
+// Ball
 extern Vector2 ball_position, ball_direction;
 extern float ball_speed;
 
-// sounds
+// Sounds
 extern Sound player_beep, wall_beep;
 
-//powerup system
+// Powerup System
 extern POWERUP_SYSTEM powerup_system;
 extern POWERUP_PLAYER powerup_players[2];
 extern POWERUP_BALL powerup_ball;

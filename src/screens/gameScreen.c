@@ -4,7 +4,12 @@
 static double last_player_beep_time = -SOUND_COOLDOWN;
 static double last_wall_beep_time = -SOUND_COOLDOWN;
 
-// Play sound only if its cooldown has finished
+/*
+Purpose: Play sound only if its cooldown has finished
+Parameters: sound - Sound effect to play.
+    last_play_time - Pointer to the time when the sound was last played.
+Return value: None.
+*/
 static void play_sound_with_cooldown(Sound sound, double *last_play_time)
 {
     double current_time = GetTime();
@@ -18,7 +23,12 @@ static void play_sound_with_cooldown(Sound sound, double *last_play_time)
 
 static float bounce_angle, ball_relative_y;
 
-// Reset player positions after a point is scored
+/*
+Purpose: Resets both players' positions to their starting locations
+    after a point is scored.
+Parameters: None.
+Return value: None.
+*/
 static void reset_player_positions()
 {
     float margin = GetScreenWidth() * 0.0125f;
@@ -35,6 +45,12 @@ static void reset_player_positions()
     p2.position.y = player_y;
 }
 
+/*
+Purpose: Handles gameplay updates, including player movement, collisions,
+    power-up effects, ball movement, scoring, and game progression.
+Parameters: None.
+Return value: None.
+*/
 void update_game_screen()
 {
     ++frames_counter;
@@ -347,7 +363,12 @@ void update_game_screen()
     }
 }
 
-
+/*
+Purpose: Draws the gameplay screen, including the players, ball,
+    scoreboard, power-up orb, pause label, and debug information.
+Parameters: None.
+Return value: None.
+*/
 void draw_game_screen()
 {
     int screen_width = GetScreenWidth();

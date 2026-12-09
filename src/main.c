@@ -17,16 +17,21 @@ int frames_counter;
 bool show_debug;
 int pause_frames;
 
-// players
+// Players
 PLAYER p1, p2;
 
-// ball
+// Ball
 Vector2 ball_position, ball_direction;
 float ball_speed;
 
-// sounds
+// Sounds
 Sound player_beep, wall_beep;
 
+/*
+Purpose: Updates the game state and renders one frame.
+Parameters: None.
+Returns: None.
+ */
 void update_draw_frame()
 {
     update_frame();
@@ -39,6 +44,12 @@ void update_draw_frame()
     EndDrawing();
 }
 
+/*
+Purpose: Initializes raylib and the game, runs the main game loop, 
+    and releases resources before the application exits.
+Parameters: None.
+Returns: 0 when the application exits successfully.
+ */
 int main()
 {
 #ifndef DEBUG
@@ -48,7 +59,6 @@ int main()
     SetConfigFlags(FLAG_WINDOW_RESIZABLE);
 
     // Initialization
-    //---------------------------------------------------------
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "UnpredictaBall");
     InitAudioDevice();
     init_game();
@@ -59,9 +69,8 @@ int main()
     emscripten_set_main_loop(update_draw_frame, 60, 1);
 #else
 
-    SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
-    //----------------------------------------------------------
-
+    SetTargetFPS(60);               // Set game to run at 60 frames-per-second
+    
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
     {
@@ -71,11 +80,9 @@ int main()
 #endif
 
     // De-Initialization
-    //---------------------------------------------------------
     unload_game();
     CloseAudioDevice();
     CloseWindow();
-    //----------------------------------------------------------
-
+    
     return 0;
 }

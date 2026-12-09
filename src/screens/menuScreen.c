@@ -1,4 +1,3 @@
-
 #include "../game.h"
 
 // Button dimensions and positions
@@ -12,8 +11,12 @@ Rectangle exit_button;
 Rectangle menu_heading;
 Rectangle back_button;
 
-
-// How to Play screen scaling
+/*
+Purpose: Calculates the camera settings needed to scale the How to Play
+    screen while preserving its original 800x450 proportions.
+Parameters: None.
+Return value: A Camera2D structure containing the calculated camera settings.
+*/
 static Camera2D get_how_to_play_camera(void)
 {
     float scale_x = GetScreenWidth() / 800.0f;
@@ -35,6 +38,12 @@ static Camera2D get_how_to_play_camera(void)
 }
 
 
+/*
+Purpose: Calculates menu button positions and handles mouse and keyboard
+    interactions for navigating the main menu.
+Parameters: None.
+Return value: None.
+*/
 void update_menu_screen(void)
 {
     int screen_width = GetScreenWidth();
@@ -104,6 +113,12 @@ void update_menu_screen(void)
     }
 }
 
+/*
+Purpose: Draws the main menu, including the game title, tagline, borders,
+    and interactive buttons.
+Parameters: None.
+Return value: None.
+*/
 void draw_menu_screen(void)
 {
     ClearBackground(RAYWHITE);
@@ -210,6 +225,12 @@ void draw_menu_screen(void)
     }
 }
 
+/*
+Purpose: Handles navigation from the How to Play screen back to the
+    main menu using the Escape key or Back button.
+Parameters: None.
+Return value: None.
+*/
 void update_how_to_play_screen(void)
 {
     Camera2D camera = get_how_to_play_camera();
@@ -232,6 +253,12 @@ void update_how_to_play_screen(void)
 }
 
 
+/*
+Purpose: Draws the How to Play screen, including the objective, controls,
+    power-up descriptions, dividers, borders, and Back button.
+Parameters: None.
+Return value: None.
+*/
 void draw_how_to_play_screen(void)
 {
     ClearBackground(RAYWHITE);

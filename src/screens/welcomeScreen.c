@@ -1,6 +1,11 @@
-
 #include "../game.h"
 
+/*
+Purpose: Handles input on the welcome screen and proceeds to the
+    main menu when the player presses any key.
+Parameters: None.
+Return value: None.
+*/
 void update_welcome_screen(void)
 {
     // Press any key to continue
@@ -10,6 +15,12 @@ void update_welcome_screen(void)
     }
 }
 
+/*
+Purpose: Draws the welcome screen, including the game title, tagline,
+    introductory message, decorative borders, and blinking prompt.
+Parameters: None.
+Return value: None.
+*/
 void draw_welcome_screen(void)
 {
     const char *title = "UNPREDICTABALL";

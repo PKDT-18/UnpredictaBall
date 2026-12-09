@@ -8,6 +8,12 @@ static Rectangle play_again_button;
 static Rectangle main_menu_button;
 static Rectangle exit_button;
 
+/*
+Purpose: Updates the positions of the game-over screen buttons and handles
+    mouse interactions with them.
+Parameters: None.
+Return value: None.
+*/
 void update_game_over_screen(void)
 {
     int screen_width = GetScreenWidth();
@@ -44,6 +50,12 @@ void update_game_over_screen(void)
     }
 }
 
+/*
+Purpose: Draws the game-over screen, including the winner, final score,
+    divider, and interactive buttons.
+Parameters: None.
+Return value: None.
+*/
 void draw_game_over_screen(void)
 {
     ClearBackground(RAYWHITE);

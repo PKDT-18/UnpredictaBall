@@ -1,6 +1,11 @@
-
 #include "../game.h"
 
+/*
+Purpose: Handles user interactions with the pause menu, allowing the
+    player to resume, restart, return to the main menu, or exit.
+Parameters: None.
+Return value: None.
+*/
 void update_pause_screen()
 {
     if ( IsKeyPressed(KEY_ESCAPE) ||
@@ -65,6 +70,12 @@ void update_pause_screen()
     }
 }
 
+/*
+Purpose: Draws the pause menu, including its title and interactive
+    options, with visual feedback when the mouse hovers over an option.
+Parameters: None.
+Return value: None.
+*/
 void draw_pause_screen()
 {
     const char *options[] = 
