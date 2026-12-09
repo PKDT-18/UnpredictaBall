@@ -1,3 +1,4 @@
+
 #include "../game.h"
 
 // Button dimensions and positions
@@ -21,7 +22,7 @@ static Camera2D get_how_to_play_camera(void)
 
     Camera2D camera = { 0 };
 
-    camera.offset = (Vector2) 
+    camera.offset = (Vector2)
     {
         (GetScreenWidth() - 800 * scale) / 2.0f,
         (GetScreenHeight() - 450 * scale) / 2.0f
@@ -40,12 +41,10 @@ void update_menu_screen(void)
     int screen_height = GetScreenHeight();
 
     // Main Menu heading
-    menu_heading = (Rectangle) 
+    menu_heading = (Rectangle)
     {
         screen_width / 2.0f - 100,
-        screen_height * 0.46f,
-        200,
-        45
+        screen_height * 0.46f, 200, 45
     };
 
     // Button dimensions
@@ -58,12 +57,12 @@ void update_menu_screen(void)
     float start_x = (screen_width - total_width) / 2.0f;
     float button_y = screen_height * 0.64f;
 
-    how_to_play_button = (Rectangle) 
+    how_to_play_button = (Rectangle)
     {
         start_x, button_y, button_width, button_height
     };
 
-    play_button = (Rectangle) 
+    play_button = (Rectangle)
     {
         start_x + button_width + button_gap,
         button_y,
@@ -71,7 +70,7 @@ void update_menu_screen(void)
         button_height
     };
 
-    exit_button = (Rectangle) 
+    exit_button = (Rectangle)
     {
         start_x + (button_width + button_gap) * 2,
         button_y,
@@ -105,7 +104,6 @@ void update_menu_screen(void)
     }
 }
 
-
 void draw_menu_screen(void)
 {
     ClearBackground(RAYWHITE);
@@ -117,25 +115,67 @@ void draw_menu_screen(void)
     const char *title = "UNPREDICTABALL";
     int title_size = 70;
 
-    DrawText(title, screen_width / 2 - MeasureText(title, title_size) / 2,
-        screen_height * 0.35f, title_size, BLACK);
+    while (MeasureText(title, title_size) > screen_width * 0.50f
+           && title_size > 15)
+    {
+        title_size--;
+    }
 
     // Tagline
     const char *tagline = "Expect the Unexpected!";
-    int tagline_size = 40;
+    int tagline_size = 25;
 
-    DrawText(tagline, screen_width / 2 - MeasureText(tagline, tagline_size) / 2,
-        screen_height * 0.48f, tagline_size, DARKGRAY);
+    while (MeasureText(tagline, tagline_size) > screen_width * 0.90f
+           && tagline_size > 10)
+    {
+        tagline_size--;
+    }
+
+    // Calculate title and tagline positions
+    int title_y = screen_height * 0.30f;
+    int tagline_y = title_y + title_size + 20;
+
+    // Calculate border dimensions
+    float border_x = screen_width * 0.05f;
+    float border_width = screen_width * 0.90f;
+    float border_y = title_y - 20;
+    float border_height = (tagline_y + tagline_size + 20) - border_y;
+
+    // Outer border
+    DrawRectangleLinesEx(
+        (Rectangle){border_x, border_y, border_width, border_height},
+        2, BLACK
+    );
+
+    // Inner border
+    DrawRectangleLinesEx(
+        (Rectangle){border_x + 7, border_y + 7,
+        border_width - 14, border_height - 14}, 1, DARKGRAY);
+
+    // Draw title
+    DrawText(title,
+        screen_width / 2 - MeasureText(title, title_size) / 2,
+        title_y, title_size, BLACK);
+
+    // Flickering effect for tagline
+    Color tagline_color = ((int)(GetTime() * 2) % 2 == 0)
+        ? BLACK
+        : GRAY;
+
+    // Draw tagline
+    DrawText(tagline,
+        screen_width / 2 - MeasureText(tagline, tagline_size) / 2,
+        tagline_y, tagline_size, tagline_color);
 
     // Button labels and positions
-    const char *labels[] = 
+    const char *labels[] =
     {
         "HOW TO PLAY?",
         "PLAY",
         "EXIT"
     };
 
-    Rectangle buttons[] = 
+    Rectangle buttons[] =
     {
         how_to_play_button,
         play_button,
@@ -169,7 +209,6 @@ void draw_menu_screen(void)
             buttons[i].y + buttons[i].height / 2 - font_size / 2, font_size, BLACK);
     }
 }
-
 
 void update_how_to_play_screen(void)
 {
@@ -212,7 +251,7 @@ void draw_how_to_play_screen(void)
     const char *title = "HOW TO PLAY";
     DrawText(title, 400 - MeasureText(title, 34) / 2, 30, 34, BLACK);
 
-    // Decorative divider
+    // Divider
     DrawLine(40, 77, 760, 77, BLACK);
     DrawCircle(40, 77, 4, BLACK);
     DrawCircle(760, 77, 4, BLACK);
