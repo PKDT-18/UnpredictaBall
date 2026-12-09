@@ -4,7 +4,7 @@ static float bounceAngle, ballRelativeY;
 
 void update_gamescreen()
 {
-    ++framesCounter;
+    ++frames_counter;
 
 
     if (
@@ -16,83 +16,83 @@ void update_gamescreen()
         return;
     }
 
-    if (IsKeyPressed(KEY_F3)) showDebug = !showDebug;
+    if (IsKeyPressed(KEY_F3)) show_debug = !show_debug;
 
     float deltaTime = GetFrameTime();
 
-    powerup_orb_update(&powerupOrb, deltaTime);
+    powerup_orb_update(&powerup_orb, deltaTime);
 
     powerup_update(
-    &powerupSystem,
+    &powerup_system,
     deltaTime,
-    powerupPlayers,
-    &powerupBall
+    powerup_players,
+    &powerup_ball
     );
     
     // Player movement
     float centerX = GetScreenWidth() / 2.0f;
-    int invert1 = powerupPlayers[0].invert_controls ? -1 : 1;
-    int invert2 = powerupPlayers[1].invert_controls ? -1 : 1;
+    int invert1 = powerup_players[0].invert_controls ? -1 : 1;
+    int invert2 = powerup_players[1].invert_controls ? -1 : 1;
 
     // PLAYER 1: WASD controls
-    if (!powerupPlayers[0].frozen) {
+    if (!powerup_players[0].frozen) {
         if (IsKeyDown(KEY_W) || IsKeyDown(KEY_Z) ||
             IsGamepadButtonDown(0, GAMEPAD_BUTTON_LEFT_FACE_UP) ||
             GetGamepadAxisMovement(0, GAMEPAD_AXIS_LEFT_Y) < -0.2f)
         {
-            p1.position.y -= powerupPlayers[0].speed * invert1;
+            p1.position.y -= powerup_players[0].speed * invert1;
         }
 
         if (IsKeyDown(KEY_S) ||
             IsGamepadButtonDown(0, GAMEPAD_BUTTON_LEFT_FACE_DOWN) ||
             GetGamepadAxisMovement(0, GAMEPAD_AXIS_LEFT_Y) > 0.2f)
         {
-            p1.position.y += powerupPlayers[0].speed * invert1;
+            p1.position.y += powerup_players[0].speed * invert1;
         }
 
         if (IsKeyDown(KEY_A) ||
             IsGamepadButtonDown(0, GAMEPAD_BUTTON_LEFT_FACE_LEFT) ||
             GetGamepadAxisMovement(0, GAMEPAD_AXIS_LEFT_X) < -0.2f)
         {
-            p1.position.x -= powerupPlayers[0].speed * invert1;
+            p1.position.x -= powerup_players[0].speed * invert1;
         }
 
         if (IsKeyDown(KEY_D) ||
             IsGamepadButtonDown(0, GAMEPAD_BUTTON_LEFT_FACE_RIGHT) ||
             GetGamepadAxisMovement(0, GAMEPAD_AXIS_LEFT_X) > 0.2f)
         {
-            p1.position.x += powerupPlayers[0].speed * invert1;
+            p1.position.x += powerup_players[0].speed * invert1;
         }
     }
 
     // PLAYER 2: Arrow key controls
-    if (!powerupPlayers[1].frozen) {
+    if (!powerup_players[1].frozen) {
         if (IsKeyDown(KEY_UP) ||
             IsGamepadButtonDown(1, GAMEPAD_BUTTON_LEFT_FACE_UP) ||
             GetGamepadAxisMovement(1, GAMEPAD_AXIS_LEFT_Y) < -0.2f)
         {
-            p2.position.y -= powerupPlayers[1].speed * invert2;
+            p2.position.y -= powerup_players[1].speed * invert2;
         }
 
         if (IsKeyDown(KEY_DOWN) ||
             IsGamepadButtonDown(1, GAMEPAD_BUTTON_LEFT_FACE_DOWN) ||
             GetGamepadAxisMovement(1, GAMEPAD_AXIS_LEFT_Y) > 0.2f)
         {
-            p2.position.y += powerupPlayers[1].speed * invert2;
+            p2.position.y += powerup_players[1].speed * invert2;
         }
 
         if (IsKeyDown(KEY_LEFT) ||
             IsGamepadButtonDown(1, GAMEPAD_BUTTON_LEFT_FACE_LEFT) ||
             GetGamepadAxisMovement(1, GAMEPAD_AXIS_LEFT_X) < -0.2f)
         {
-            p2.position.x -= powerupPlayers[1].speed * invert2;
+            p2.position.x -= powerup_players[1].speed * invert2;
         }
 
         if (IsKeyDown(KEY_RIGHT) ||
             IsGamepadButtonDown(1, GAMEPAD_BUTTON_LEFT_FACE_RIGHT) ||
             GetGamepadAxisMovement(1, GAMEPAD_AXIS_LEFT_X) > 0.2f)
         {
-            p2.position.x += powerupPlayers[1].speed * invert2;
+            p2.position.x += powerup_players[1].speed * invert2;
         }
     }
 
@@ -114,8 +114,8 @@ void update_gamescreen()
     static float previousSize1 = 70.0f;
     static float previousSize2 = 70.0f;
 
-    float currentSize1 = powerupPlayers[0].size;
-    float currentSize2 = powerupPlayers[1].size;
+    float currentSize1 = powerup_players[0].size;
+    float currentSize2 = powerup_players[1].size;
 
     p1.position.y -= (currentSize1 - previousSize1) / 2.0f;
     p2.position.y -= (currentSize2 - previousSize2) / 2.0f;
@@ -145,121 +145,121 @@ void update_gamescreen()
 #endif
 
 // Check power-up orb collision
-if (powerupOrb.active)
+if (powerup_orb.active)
 {
     Rectangle player1Rect = {
     p1.position.x,
     p1.position.y,
     playerSize.x,
-    powerupPlayers[0].size
+    powerup_players[0].size
 };
 
 Rectangle player2Rect = {
     p2.position.x,
     p2.position.y,
     playerSize.x,
-    powerupPlayers[1].size
+    powerup_players[1].size
 };
 
     if (CheckCollisionCircleRec(
-        powerupOrb.position,
-        powerupOrb.radius,
+        powerup_orb.position,
+        powerup_orb.radius,
         player1Rect))
     {
         powerup_collect(
-            &powerupSystem,
+            &powerup_system,
             0,
-            powerupOrb.type,
-            powerupPlayers,
-            &powerupBall
+            powerup_orb.type,
+            powerup_players,
+            &powerup_ball
         );
 
-        powerupOrb.active = false;
-        powerupOrb.spawn_timer = POWERUP_RESPAWN_TIME;
+        powerup_orb.active = false;
+        powerup_orb.spawn_timer = POWERUP_RESPAWN_TIME;
     }
     else if (CheckCollisionCircleRec(
-        powerupOrb.position,
-        powerupOrb.radius,
+        powerup_orb.position,
+        powerup_orb.radius,
         player2Rect))
     {
         powerup_collect(
-            &powerupSystem,
+            &powerup_system,
             1,
-            powerupOrb.type,
-            powerupPlayers,
-            &powerupBall
+            powerup_orb.type,
+            powerup_players,
+            &powerup_ball
         );
 
-        powerupOrb.active = false;
-        powerupOrb.spawn_timer = POWERUP_RESPAWN_TIME;
+        powerup_orb.active = false;
+        powerup_orb.spawn_timer = POWERUP_RESPAWN_TIME;
     }
 }
 
     // Ball movement
-    ballPosition.x += ballDirection.x;
-    ballPosition.y += ballDirection.y;
+    ball_position.x += ball_direction.x;
+    ball_position.y += ball_direction.y;
 
 // Ball collisions with player
 p1.colliding = CheckCollisionCircleRec(
-    ballPosition, BALLRADIUS,
+    ball_position, BALLRADIUS,
     (Rectangle) {
         p1.position.x,
         p1.position.y,
         playerSize.x,
-        powerupPlayers[0].size
+        powerup_players[0].size
     }
 );
 
 p2.colliding = CheckCollisionCircleRec(
-    ballPosition, BALLRADIUS,
+    ball_position, BALLRADIUS,
     (Rectangle) {
         p2.position.x,
         p2.position.y,
         playerSize.x,
-        powerupPlayers[1].size
+        powerup_players[1].size
     }
 );
 
 if (p1.colliding) {
-    PlaySound(playerBeep);
+    PlaySound(player_beep);
 
-    ballRelativeY = ballPosition.y -
-        (p1.position.y + powerupPlayers[0].size / 2);
+    ballRelativeY = ball_position.y -
+        (p1.position.y + powerup_players[0].size / 2);
 
     bounceAngle = ballRelativeY * MAX_BOUNCE_ANGLE /
-        (powerupPlayers[0].size / 2);
+        (powerup_players[0].size / 2);
 
-    ballDirection.x = cosf(bounceAngle) * ball_speed;
-    ballDirection.y = sinf(bounceAngle) * ball_speed;
+    ball_direction.x = cosf(bounceAngle) * ball_speed;
+    ball_direction.y = sinf(bounceAngle) * ball_speed;
 
-    ballPosition.x = p1.position.x + playerSize.x + BALLRADIUS;
+    ball_position.x = p1.position.x + playerSize.x + BALLRADIUS;
 
 } else if (p2.colliding) {
-    PlaySound(playerBeep);
+    PlaySound(player_beep);
 
-    ballRelativeY = ballPosition.y -
-        (p2.position.y + powerupPlayers[1].size / 2);
+    ballRelativeY = ball_position.y -
+        (p2.position.y + powerup_players[1].size / 2);
 
     bounceAngle = ballRelativeY * MAX_BOUNCE_ANGLE /
-        (powerupPlayers[1].size / 2);
+        (powerup_players[1].size / 2);
 
-    ballDirection.x = -cosf(bounceAngle) * ball_speed;
-    ballDirection.y = sinf(bounceAngle) * ball_speed;
+    ball_direction.x = -cosf(bounceAngle) * ball_speed;
+    ball_direction.y = sinf(bounceAngle) * ball_speed;
 
-    ballPosition.x = p2.position.x - BALLRADIUS;
+    ball_position.x = p2.position.x - BALLRADIUS;
 }
 
 
     // Check walls collision for score
-        if (ballPosition.x >= (GetScreenWidth() - BALLRADIUS)) {
+        if (ball_position.x >= (GetScreenWidth() - BALLRADIUS)) {
         ++p1.score;
-        ballPosition = (Vector2) {
+        ball_position = (Vector2) {
             GetScreenWidth()/2.0f,
             GetScreenHeight()/2.0f
         };
 
         ball_speed = DEFAULT_BALL_SPEED;
-        init_ball_direction(&ballDirection, 3*PI/4 + GetRandomValue(0, 1)*PI/2);
+        init_ball_direction(&ball_direction, 3*PI/4 + GetRandomValue(0, 1)*PI/2);
 
         center_player_y(&p1);
         center_player_y(&p2);
@@ -268,18 +268,18 @@ if (p1.colliding) {
             screen = SCREEN_game_over;
         } else {
             screen = screen_point;
-            pauseFrames = POINT_WAIT_FRAME;
+            pause_frames = POINT_WAIT_FRAME;
         }
 
-        } else if (ballPosition.x <= BALLRADIUS) {
+        } else if (ball_position.x <= BALLRADIUS) {
         ++p2.score;
-        ballPosition = (Vector2) {
+        ball_position = (Vector2) {
             GetScreenWidth()/2.0f,
             GetScreenHeight()/2.0f
         };
 
         ball_speed = DEFAULT_BALL_SPEED;
-        init_ball_direction(&ballDirection, -PI/4 + GetRandomValue(0, 1)*PI/2);
+        init_ball_direction(&ball_direction, -PI/4 + GetRandomValue(0, 1)*PI/2);
 
         center_player_y(&p1);
         center_player_y(&p2);
@@ -288,18 +288,18 @@ if (p1.colliding) {
             screen = SCREEN_game_over;
         } else {
             screen = screen_point;
-            pauseFrames = POINT_WAIT_FRAME;
+            pause_frames = POINT_WAIT_FRAME;
         }
     }
 
     // Check walls collision for bouncing
-    if ((ballPosition.y >= (GetScreenHeight() - BALLRADIUS)) || (ballPosition.y <= BALLRADIUS)) {
-        PlaySound(wallBeep);
-        ballDirection.y *= -1.0f;
+    if ((ball_position.y >= (GetScreenHeight() - BALLRADIUS)) || (ball_position.y <= BALLRADIUS)) {
+        PlaySound(wall_beep);
+        ball_direction.y *= -1.0f;
     }
 
     // Increase speed periodically
-    if (framesCounter%SPEED_INCREASE_INTERVAL == 0) {
+    if (frames_counter%SPEED_INCREASE_INTERVAL == 0) {
         ball_speed += 1.0f;
     }
 }
@@ -382,15 +382,15 @@ void draw_gamescreen()
     }
 
     // Drawing ball
-    DrawCircleV(ballPosition, BALLRADIUS, Fade(WHITE, powerupBall.alpha));
+    DrawCircleV(ball_position, BALLRADIUS, Fade(WHITE, powerup_ball.alpha));
 
     // Draw power-up orb
-    if (powerupOrb.active)
+    if (powerup_orb.active)
     {
     Color orbColor = WHITE;
     const char *orbSymbol = "?";
 
-    switch (powerupOrb.type)
+    switch (powerup_orb.type)
     {
         case speed_up:
             orbColor = SKYBLUE;
@@ -427,8 +427,8 @@ void draw_gamescreen()
     }
 
     DrawCircleV(
-        powerupOrb.position,
-        powerupOrb.radius,
+        powerup_orb.position,
+        powerup_orb.radius,
         orbColor
     );
 
@@ -437,8 +437,8 @@ void draw_gamescreen()
 
     DrawText(
         orbSymbol,
-        (int)powerupOrb.position.x - symbolWidth / 2,
-        (int)powerupOrb.position.y - symbolSize / 2,
+        (int)powerup_orb.position.x - symbolWidth / 2,
+        (int)powerup_orb.position.y - symbolSize / 2,
         symbolSize,
         WHITE
     );
@@ -450,7 +450,7 @@ void draw_gamescreen()
         p1.position.x,
         p1.position.y,
         playerSize.x,
-        powerupPlayers[0].size,
+        powerup_players[0].size,
         WHITE
     );
 
@@ -458,7 +458,7 @@ void draw_gamescreen()
         p2.position.x,
         p2.position.y,
         playerSize.x,
-        powerupPlayers[1].size,
+        powerup_players[1].size,
         WHITE
     );
 
@@ -475,7 +475,7 @@ void draw_gamescreen()
     );
 
     // Drawing debug
-    if (showDebug)
+    if (show_debug)
     {
         DrawFPS(10, 30);
         DrawText(

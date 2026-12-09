@@ -11,7 +11,7 @@ typedef enum {
     invert_controls,
     freeze,
     powerup_count
-} PowerupType;
+} POWERUP_TYPE;
 
 typedef struct {
     float base_speed;
@@ -20,48 +20,48 @@ typedef struct {
     float size;
     int invert_controls;
     int frozen;
-} PowerupPlayer;
+} POWERUP_PLAYER;
 
 typedef struct {
     float base_alpha;
     float alpha;
-} PowerupBall;
+} POWERUP_BALL;
 
 typedef struct {
     float remaining[2][powerup_count];
-} PowerupSystem;
+} POWERUP_SYSTEM;
 
 typedef struct {
     Vector2 position;
     float radius;
-    PowerupType type;
+    POWERUP_TYPE type;
     bool active;
     float spawn_timer;
-} PowerupOrb;
+} POWERUP_ORB;
 
 #define POWERUP_DURATION 6.0f
 #define POWERUP_RESPAWN_TIME 5.0f
 #define POWERUP_ORB_RADIUS 12.0f
 
-void Powerup_Init(PowerupSystem *system, PowerupPlayer players[2], PowerupBall *ball);
+void powerup_init(POWERUP_SYSTEM *system, POWERUP_PLAYER players[2], POWERUP_BALL *ball);
 
-PowerupType powerup_collect(
-    PowerupSystem *system,
+POWERUP_TYPE powerup_collect(
+    POWERUP_SYSTEM *system,
     int collector,
-    PowerupType type,
-    PowerupPlayer players[2],
-    PowerupBall *ball
+    POWERUP_TYPE type,
+    POWERUP_PLAYER players[2],
+    POWERUP_BALL *ball
 );
 
 void powerup_update(
-    PowerupSystem *system,
+    POWERUP_SYSTEM *system,
     float delta_seconds,
-    PowerupPlayer players[2],
-    PowerupBall *ball
+    POWERUP_PLAYER players[2],
+    POWERUP_BALL *ball
 );
 
-void powerup_orb_init(PowerupOrb *orb);
-void powerup_orb_spawn(PowerupOrb *orb);
-void powerup_orb_update(PowerupOrb *orb, float delta_seconds);
+void powerup_orb_init(POWERUP_ORB *orb);
+void powerup_orb_spawn(POWERUP_ORB *orb);
+void powerup_orb_update(POWERUP_ORB *orb, float delta_seconds);
 
 #endif

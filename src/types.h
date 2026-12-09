@@ -4,11 +4,11 @@
 #include "stdbool.h"
 #include "raylib.h"
 
-typedef struct Player {
+typedef struct PLAYER {
     Vector2 position;
     unsigned short score;
     bool colliding;
-} Player;
+} PLAYER;
 
 typedef enum SCREEN {
     screen_welcome,

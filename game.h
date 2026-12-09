@@ -14,23 +14,23 @@ typedef enum {
     how_to_play,
     playing,
     game_over
-} GameScreen;
+} GAME_SCREEN;
 
 // Shared variables
-extern GameScreen current_screen;
+extern GAME_SCREEN current_screen;
 
 extern int player1_score;
 extern int player2_score;
 extern int winner;
 
-extern bool exitGame;
+extern bool exit_game;
 
 // Scoring functions
 void reset_game(void);
 void award_point(int player);
 void draw_score(void);
 
-// Screen functions
+// SCREEN functions
 void draw_how_to_play(void);
 void draw_game_over(void);
 

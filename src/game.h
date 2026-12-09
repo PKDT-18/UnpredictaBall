@@ -17,26 +17,26 @@
 //--------------------------------------------------
 extern SCREEN screen;
 extern MODE mode;
-extern int framesCounter;
+extern int frames_counter;
 
-extern bool showDebug;
-extern int pauseFrames;
+extern bool show_debug;
+extern int pause_frames;
 
 // players
-extern Player p1, p2;
+extern PLAYER p1, p2;
 
 // ball
-extern Vector2 ballPosition, ballDirection;
+extern Vector2 ball_position, ball_direction;
 extern float ball_speed;
 
 // sounds
-extern Sound playerBeep, wallBeep;
+extern Sound player_beep, wall_beep;
 
 //powerup system
-extern PowerupSystem powerupSystem;
-extern PowerupPlayer powerupPlayers[2];
-extern PowerupBall powerupBall;
-extern PowerupOrb powerupOrb;
+extern POWERUP_SYSTEM powerup_system;
+extern POWERUP_PLAYER powerup_players[2];
+extern POWERUP_BALL powerup_ball;
+extern POWERUP_ORB powerup_orb;
 
 //--------------------------------------------------
 // Game functions

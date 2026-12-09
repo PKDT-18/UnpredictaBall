@@ -12,22 +12,22 @@
 //--------------------------------------------------
 SCREEN screen;
 MODE mode;
-int framesCounter;
+int frames_counter;
 
-bool showDebug;
-int pauseFrames;
+bool show_debug;
+int pause_frames;
 
 // players
-Player p1, p2;
+PLAYER p1, p2;
 
 // ball
-Vector2 ballPosition, ballDirection;
+Vector2 ball_position, ball_direction;
 float ball_speed;
 
 // sounds
-Sound playerBeep, wallBeep;
+Sound player_beep, wall_beep;
 
-void UpdateDrawFrame()
+void update_draw_frame()
 {
     update_frame();
 
@@ -56,7 +56,7 @@ int main()
     SetExitKey(KEY_NULL);
 
 #ifdef PLATFORM_WEB
-    emscripten_set_main_loop(UpdateDrawFrame, 60, 1);
+    emscripten_set_main_loop(update_draw_frame, 60, 1);
 #else
 
     SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
@@ -65,7 +65,7 @@ int main()
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
     {
-        UpdateDrawFrame();
+        update_draw_frame();
     }
 
 #endif

@@ -2,7 +2,7 @@
 
 void updatepoint_screen()
 {
-    if (--pauseFrames <= 0) {
+    if (--pause_frames <= 0) {
         screen = screen_game;
     }
 }

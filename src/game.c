@@ -1,30 +1,30 @@
 #include "game.h"
 
-PowerupSystem powerupSystem;
-PowerupPlayer powerupPlayers[2];
-PowerupBall powerupBall;
-PowerupOrb powerupOrb;
+POWERUP_SYSTEM powerup_system;
+POWERUP_PLAYER powerup_players[2];
+POWERUP_BALL powerup_ball;
+POWERUP_ORB powerup_orb;
 
 void init_game()
 {
-    powerup_orb_init(&powerupOrb);
-    powerupOrb.spawn_timer = POWERUP_RESPAWN_TIME;
+    powerup_orb_init(&powerup_orb);
+    powerup_orb.spawn_timer = POWERUP_RESPAWN_TIME;
 
     screen = screen_welcome;
     mode = mode_2players;
-    framesCounter = 1;
+    frames_counter = 1;
 
-    showDebug = false;
-    pauseFrames = 0;
+    show_debug = false;
+    pause_frames = 0;
 
     // Players
-    p1 = (Player) {
+    p1 = (PLAYER) {
         {10, GetScreenHeight()/2 - playerSize.y/2},
         0,
         false
     };
 
-    p2 = (Player) {
+    p2 = (PLAYER) {
         {GetScreenWidth() - playerSize.x - 10,
          GetScreenHeight()/2 - playerSize.y/2},
         0,
@@ -32,20 +32,20 @@ void init_game()
     };
 
     // Ball
-    ballPosition = (Vector2) {
+    ball_position = (Vector2) {
         GetScreenWidth()/2,
         GetScreenHeight()/2
     };
 
     ball_speed = DEFAULT_BALL_SPEED;
-    init_ball_direction(&ballDirection, -PI/4 + GetRandomValue(0, 1)*PI/2);
+    init_ball_direction(&ball_direction, -PI/4 + GetRandomValue(0, 1)*PI/2);
 
     // Sounds
-    playerBeep = LoadSound("resources/playerBeep.wav");
-    wallBeep = LoadSound("resources/wallBeep.wav");
+    player_beep = LoadSound("resources/player_beep.wav");
+    wall_beep = LoadSound("resources/wall_beep.wav");
 
     // Power-ups
-    powerupPlayers[0] = (PowerupPlayer) {
+    powerup_players[0] = (POWERUP_PLAYER) {
         PLAYER_SPEED,
         playerSize.y,
         PLAYER_SPEED,
@@ -54,27 +54,27 @@ void init_game()
         0
     };
 
-    powerupPlayers[1] = powerupPlayers[0];
+    powerup_players[1] = powerup_players[0];
 
-    powerupBall.base_alpha = 1.0f;
-    powerupBall.alpha = 1.0f;
+    powerup_ball.base_alpha = 1.0f;
+    powerup_ball.alpha = 1.0f;
 
-    Powerup_Init(&powerupSystem, powerupPlayers, &powerupBall);
+    powerup_init(&powerup_system, powerup_players, &powerup_ball);
 }
 
 void reset_match()
 {
-    powerup_orb_init(&powerupOrb);
-    powerupOrb.spawn_timer = POWERUP_RESPAWN_TIME;
+    powerup_orb_init(&powerup_orb);
+    powerup_orb.spawn_timer = POWERUP_RESPAWN_TIME;
 
     // Reset scores and player positions
-    p1 = (Player) {
+    p1 = (PLAYER) {
         {10, GetScreenHeight()/2 - playerSize.y/2},
         0,
         false
     };
 
-    p2 = (Player) {
+    p2 = (PLAYER) {
         {GetScreenWidth() - playerSize.x - 10,
          GetScreenHeight()/2 - playerSize.y/2},
         0,
@@ -82,19 +82,19 @@ void reset_match()
     };
 
     // Reset ball
-    ballPosition = (Vector2) {
+    ball_position = (Vector2) {
         GetScreenWidth()/2,
         GetScreenHeight()/2
     };
 
     ball_speed = DEFAULT_BALL_SPEED;
-    init_ball_direction(&ballDirection, -PI/4 + GetRandomValue(0, 1)*PI/2);
+    init_ball_direction(&ball_direction, -PI/4 + GetRandomValue(0, 1)*PI/2);
 
     // Reset game counters
-    framesCounter = 1;
-    pauseFrames = 0;
+    frames_counter = 1;
+    pause_frames = 0;
 
-    Powerup_Init(&powerupSystem, powerupPlayers, &powerupBall);
+    powerup_init(&powerup_system, powerup_players, &powerup_ball);
 
     // Start a new match
     screen = screen_game;
@@ -180,6 +180,6 @@ void draw_frame()
 
 void unload_game()
 {
-    UnloadSound(playerBeep);
-    UnloadSound(wallBeep);
+    UnloadSound(player_beep);
+    UnloadSound(wall_beep);
 }

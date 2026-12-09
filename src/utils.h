@@ -40,6 +40,6 @@ void init_ball_direction(Vector2 *dir, float angle);
  *
  * @param player Player to center
  */
-void center_player_y(Player *player);
+void center_player_y(PLAYER *player);
 
 #endif //UNPREDICTABALL_UTILS_H

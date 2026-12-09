@@ -41,6 +41,6 @@ void draw_game_over(void)
     if (draw_button("EXIT",
         (Rectangle){465, 534, 200, 65}))
     {
-        exitGame = true;
+        exit_game = true;
     }
 }

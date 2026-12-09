@@ -2,9 +2,9 @@
 #include <stdlib.h>
 
 static void apply_effects(
-    const PowerupSystem *system,
-    PowerupPlayer players[2],
-    PowerupBall *ball
+    const POWERUP_SYSTEM *system,
+    POWERUP_PLAYER players[2],
+    POWERUP_BALL *ball
 )
 {
     int i;
@@ -39,10 +39,10 @@ static void apply_effects(
         ball->alpha = ghost_active ? ball->base_alpha * 0.35f : ball->base_alpha;
 }
 
-void Powerup_Init(
-    PowerupSystem *system,
-    PowerupPlayer players[2],
-    PowerupBall *ball
+void powerup_init(
+    POWERUP_SYSTEM *system,
+    POWERUP_PLAYER players[2],
+    POWERUP_BALL *ball
 )
 {
     int player;
@@ -62,12 +62,12 @@ void Powerup_Init(
     apply_effects(system, players, ball);
 }
 
-PowerupType powerup_collect(
-    PowerupSystem *system,
+POWERUP_TYPE powerup_collect(
+    POWERUP_SYSTEM *system,
     int collector,
-    PowerupType type,
-    PowerupPlayer players[2],
-    PowerupBall *ball
+    POWERUP_TYPE type,
+    POWERUP_PLAYER players[2],
+    POWERUP_BALL *ball
 )
 {
     int target;
@@ -93,10 +93,10 @@ PowerupType powerup_collect(
 }
 
 void powerup_update(
-    PowerupSystem *system,
+    POWERUP_SYSTEM *system,
     float delta_seconds,
-    PowerupPlayer players[2],
-    PowerupBall *ball
+    POWERUP_PLAYER players[2],
+    POWERUP_BALL *ball
 )
 {
     int player;
@@ -124,7 +124,7 @@ void powerup_update(
     apply_effects(system, players, ball);
 
 }
-void powerup_orb_init(PowerupOrb *orb)
+void powerup_orb_init(POWERUP_ORB *orb)
 {
     if (orb == NULL)
         return;
@@ -136,13 +136,13 @@ void powerup_orb_init(PowerupOrb *orb)
     orb->spawn_timer = 0.0f;
 }
 
-void powerup_orb_spawn(PowerupOrb *orb)
+void powerup_orb_spawn(POWERUP_ORB *orb)
 {
     if (orb == NULL)
         return;
 
     // Choose a random power-up
-    orb->type = (PowerupType)GetRandomValue(0, powerup_count - 1);
+    orb->type = (POWERUP_TYPE)GetRandomValue(0, powerup_count - 1);
 
     // Keep the orb away from the court edges
     orb->position.x = GetRandomValue(
@@ -159,7 +159,7 @@ void powerup_orb_spawn(PowerupOrb *orb)
     orb->spawn_timer = 0.0f;
 }
 
-void powerup_orb_update(PowerupOrb *orb, float delta_seconds)
+void powerup_orb_update(POWERUP_ORB *orb, float delta_seconds)
 {
     if (orb == NULL || orb->active)
         return;

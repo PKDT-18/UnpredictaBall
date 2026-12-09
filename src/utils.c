@@ -16,7 +16,7 @@ void init_ball_direction(Vector2 *speed, float angle)
     speed->y = sinf(angle)*ball_speed;
 }
 
-void center_player_y(Player *player)
+void center_player_y(PLAYER *player)
 {
     player->position.y = GetScreenHeight()/2 - playerSize.y/2;
 }
