@@ -3,44 +3,43 @@
 
 void update_pausescreen()
 {
-    if (
-        IsKeyPressed(KEY_ESCAPE) ||
+    if ( IsKeyPressed(KEY_ESCAPE) ||
         IsGamepadButtonPressed(0, GAMEPAD_BUTTON_MIDDLE_RIGHT) ||
-        (mode == mode_2players &&
-         IsGamepadButtonPressed(1, GAMEPAD_BUTTON_MIDDLE_RIGHT))
-    )
+        (mode == mode_2players && IsGamepadButtonPressed(1, GAMEPAD_BUTTON_MIDDLE_RIGHT)))
     {
         screen = screen_game;
     }
 
-    const char *options[] = {
+    const char *options[] =
+    {
         "Resume",
         "Restart",
         "Main Menu",
         "Exit"
     };
 
-    int fontSize = (int)(GetScreenHeight() * 0.045f);
+    int font_size = (int)(GetScreenHeight() * 0.045f);
 
-    if (fontSize < 24) fontSize = 24;
-    if (fontSize > 42) fontSize = 42;
+    if (font_size < 24) font_size = 24;
+    if (font_size > 42) font_size = 42;
 
-    int spacing = (int)(fontSize * 1.8f);
-    int startY = GetScreenHeight() / 2 - 50;
+    int spacing = (int)(font_size * 1.8f);
+    int starty = GetScreenHeight() / 2 - 50;
 
     Vector2 mouse = GetMousePosition();
 
     for (int i = 0; i < 4; i++)
     {
-        int textWidth = MeasureText(options[i], fontSize);
-        int x = (GetScreenWidth() - textWidth) / 2;
-        int y = startY + (i * spacing);
+        int text_width = MeasureText(options[i], font_size);
+        int x = (GetScreenWidth() - text_width) / 2;
+        int y = starty + (i * spacing);
 
-        Rectangle button = {
+        Rectangle button = 
+        {
             x - 15,
             y - 5,
-            textWidth + 30,
-            fontSize + 10
+            text_width + 30,
+            font_size + 10
         };
 
         if (CheckCollisionPointRec(mouse, button) &&
@@ -68,56 +67,52 @@ void update_pausescreen()
 
 void draw_pausescreen()
 {
-    const char *options[] = {
+    const char *options[] = 
+    {
         "Resume",
         "Restart",
         "Main Menu",
         "Exit"
     };
 
-    int screenWidth = GetScreenWidth();
-    int screenHeight = GetScreenHeight();
+    int screen_width = GetScreenWidth();
+    int screen_height = GetScreenHeight();
 
-    int fontSize = (int)(screenHeight * 0.045f);
+    int font_size = (int)(screen_height * 0.045f);
 
-    if (fontSize < 24) fontSize = 24;
-    if (fontSize > 42) fontSize = 42;
+    if (font_size < 24) font_size = 24;
+    if (font_size > 42) font_size = 42;
 
-    int titleSize = (int)(screenHeight * 0.075f);
+    int title_size = (int)(screen_height * 0.075f);
 
-    if (titleSize < 40) titleSize = 40;
-    if (titleSize > 65) titleSize = 65;
+    if (title_size < 40) title_size = 40;
+    if (title_size > 65) title_size = 65;
 
-    int spacing = (int)(fontSize * 1.8f);
-    int startY = screenHeight / 2 - 50;
+    int spacing = (int)(font_size * 1.8f);
+    int starty = screen_height / 2 - 50;
 
-    DrawText(
-        "Pause",
-        (screenWidth - MeasureText("Pause", titleSize)) / 2,
-        startY - titleSize - 35,
-        titleSize,
-        WHITE
-    );
+    DrawText("Pause", (screen_width - MeasureText("Pause", title_size)) / 2, starty - title_size - 35, title_size, WHITE);
 
     Vector2 mouse = GetMousePosition();
 
     for (int i = 0; i < 4; i++)
     {
-        int textWidth = MeasureText(options[i], fontSize);
-        int x = (screenWidth - textWidth) / 2;
-        int y = startY + (i * spacing);
+        int text_width = MeasureText(options[i], font_size);
+        int x = (screen_width - text_width) / 2;
+        int y = starty + (i * spacing);
 
-        Rectangle button = {
+        Rectangle button = 
+        {
             x - 15,
             y - 5,
-            textWidth + 30,
-            fontSize + 10
+            text_width + 30,
+            font_size + 10
         };
 
         Color color = CheckCollisionPointRec(mouse, button)
-                      ? GRAY
-                      : WHITE;
+            ? GRAY
+            : WHITE;
 
-        DrawText(options[i], x, y, fontSize, color);
+        DrawText(options[i], x, y, font_size, color);
     }
 }

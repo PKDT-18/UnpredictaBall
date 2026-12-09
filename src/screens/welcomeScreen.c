@@ -18,50 +18,26 @@ void draw_welcomescreen(void)
 
     ClearBackground(RAYWHITE);
 
-    int screenWidth = GetScreenWidth();
-    int screenHeight = GetScreenHeight();
+    int screen_width = GetScreenWidth();
+    int screen_height = GetScreenHeight();
 
     // Main title
-    int titleSize = 80;
+    int title_size = 80;
 
-    DrawText(
-        title,
-        screenWidth / 2 - MeasureText(title, titleSize) / 2,
-        screenHeight * 0.30f,
-        titleSize,
-        BLACK
-    );
+    DrawText(title, screen_width / 2 - MeasureText(title, title_size) / 2, screen_height * 0.30f, title_size, BLACK);
 
     // Tagline
-    int taglineSize = 23;
+    int tagline_size = 23;
 
-    DrawText(
-        tagline,
-        screenWidth / 2 - MeasureText(tagline, taglineSize) / 2,
-        screenHeight * 0.45f,
-        taglineSize,
-        BLACK
-    );
+    DrawText(tagline, screen_width / 2 - MeasureText(tagline, tagline_size) / 2, screen_height * 0.45f, tagline_size, BLACK);
 
     // Introductory message
     int messageSize = 20;
 
-    DrawText(
-        message,
-        screenWidth / 2 - MeasureText(message, messageSize) / 2,
-        screenHeight * 0.65f,
-        messageSize,
-        DARKGRAY
-    );
+    DrawText(message, screen_width / 2 - MeasureText(message, messageSize) / 2, screen_height * 0.65f, messageSize, DARKGRAY);
 
     // Continue prompt
     int promptSize = 18;
 
-    DrawText(
-        prompt,
-        screenWidth / 2 - MeasureText(prompt, promptSize) / 2,
-        screenHeight * 0.70f,
-        promptSize,
-        BLACK
-    );
+    DrawText(prompt, screen_width / 2 - MeasureText(prompt, promptSize) / 2, screen_height * 0.70f, promptSize, BLACK);
 }

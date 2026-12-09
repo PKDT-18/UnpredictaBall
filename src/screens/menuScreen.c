@@ -5,23 +5,24 @@
 #define BUTTON_HEIGHT 65
 #define BUTTON_GAP    20
 
-Rectangle howToPlayButton;
-Rectangle playButton;
-Rectangle exitButton;
-Rectangle menuHeading;
-Rectangle backButton;
+Rectangle how_to_play_button;
+Rectangle play_button;
+Rectangle exit_button;
+Rectangle menu_heading;
+Rectangle back_button;
 
 
 // How to Play screen scaling
-static Camera2D GetHowToPlayCamera(void)
+static Camera2D get_how_to_play_camera(void)
 {
-    float scaleX = GetScreenWidth() / 800.0f;
-    float scaleY = GetScreenHeight() / 450.0f;
-    float scale = (scaleX < scaleY) ? scaleX : scaleY;
+    float scalex = GetScreenWidth() / 800.0f;
+    float scaley = GetScreenHeight() / 450.0f;
+    float scale = (scalex < scaley) ? scalex : scaley;
 
     Camera2D camera = { 0 };
 
-    camera.offset = (Vector2) {
+    camera.offset = (Vector2) 
+    {
         (GetScreenWidth() - 800 * scale) / 2.0f,
         (GetScreenHeight() - 450 * scale) / 2.0f
     };
@@ -35,59 +36,63 @@ static Camera2D GetHowToPlayCamera(void)
 
 void update_menuscreen(void)
 {
-    int screenWidth = GetScreenWidth();
-    int screenHeight = GetScreenHeight();
+    int screen_width = GetScreenWidth();
+    int screen_height = GetScreenHeight();
 
     // Main Menu heading
-    menuHeading = (Rectangle) {
-        screenWidth / 2.0f - 100,
-        screenHeight * 0.46f,
+    menu_heading = (Rectangle) 
+    {
+        screen_width / 2.0f - 100,
+        screen_height * 0.46f,
         200,
         45
     };
 
     // Button dimensions
-    float buttonWidth = 170;
-    float buttonHeight = 45;
-    float buttonGap = 55;
+    float button_width = 170;
+    float button_height = 45;
+    float button_gap = 55;
 
     // Centered button positions
-    float totalWidth = (buttonWidth * 3) + (buttonGap * 2);
-    float startX = (screenWidth - totalWidth) / 2.0f;
-    float buttonY = screenHeight * 0.64f;
+    float total_width = (button_width * 3) + (button_gap * 2);
+    float startx = (screen_width - total_width) / 2.0f;
+    float buttony = screen_height * 0.64f;
 
-    howToPlayButton = (Rectangle) {
-        startX, buttonY, buttonWidth, buttonHeight
+    how_to_play_button = (Rectangle) 
+    {
+        startx, buttony, button_width, button_height
     };
 
-    playButton = (Rectangle) {
-        startX + buttonWidth + buttonGap,
-        buttonY,
-        buttonWidth,
-        buttonHeight
+    play_button = (Rectangle) 
+    {
+        startx + button_width + button_gap,
+        buttony,
+        button_width,
+        button_height
     };
 
-    exitButton = (Rectangle) {
-        startX + (buttonWidth + buttonGap) * 2,
-        buttonY,
-        buttonWidth,
-        buttonHeight
+    exit_button = (Rectangle) 
+    {
+        startx + (button_width + button_gap) * 2,
+        buttony,
+        button_width,
+        button_height
     };
 
     // Mouse interaction
-    Vector2 mousePosition = GetMousePosition();
+    Vector2 mouse_position = GetMousePosition();
 
     if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
     {
-        if (CheckCollisionPointRec(mousePosition, howToPlayButton))
-            screen = SCREEN_how_to_play;
-        else if (CheckCollisionPointRec(mousePosition, playButton))
+        if (CheckCollisionPointRec(mouse_position, how_to_play_button))
+            screen = screen_how_to_play;
+        else if (CheckCollisionPointRec(mouse_position, play_button))
         {
             p1.score = 0;
             p2.score = 0;
             screen = screen_game;
         }
-        else if (CheckCollisionPointRec(mousePosition, exitButton))
+        else if (CheckCollisionPointRec(mouse_position, exit_button))
             CloseWindow();
     }
 
@@ -105,54 +110,43 @@ void draw_menuscreen(void)
 {
     ClearBackground(RAYWHITE);
 
-    int screenWidth = GetScreenWidth();
-    int screenHeight = GetScreenHeight();
+    int screen_width = GetScreenWidth();
+    int screen_height = GetScreenHeight();
 
     // Game title
     const char *title = "UNPREDICTABALL";
-    int titleSize = 80;
+    int title_size = 80;
 
-    DrawText(
-        title,
-        screenWidth / 2 - MeasureText(title, titleSize) / 2,
-        screenHeight * 0.35f,
-        titleSize,
-        BLACK
-    );
+    DrawText(title, screen_width / 2 - MeasureText(title, title_size) / 2,
+        screen_height * 0.35f, title_size, BLACK);
 
     // Tagline
     const char *tagline = "Expect the Unexpected!";
-    int taglineSize = 45;
+    int tagline_size = 45;
 
-    DrawText(
-        tagline,
-        screenWidth / 2 - MeasureText(tagline, taglineSize) / 2,
-        screenHeight * 0.48f,
-        taglineSize,
-        BLACK
-    );
+    DrawText(tagline, screen_width / 2 - MeasureText(tagline, tagline_size) / 2,
+        screen_height * 0.48f, tagline_size, BLACK);
 
     // Button labels and positions
-    const char *labels[] = {
+    const char *labels[] = 
+    {
         "HOW TO PLAY?",
         "PLAY",
         "EXIT"
     };
 
-    Rectangle buttons[] = {
-        howToPlayButton,
-        playButton,
-        exitButton
+    Rectangle buttons[] = 
+    {
+        how_to_play_button,
+        play_button,
+        exit_button
     };
 
-    Vector2 mousePosition = GetMousePosition();
+    Vector2 mouse_position = GetMousePosition();
 
     for (int i = 0; i < 3; i++)
     {
-        bool hovered = CheckCollisionPointRec(
-            mousePosition,
-            buttons[i]
-        );
+        bool hovered = CheckCollisionPointRec(mouse_position, buttons[i]);
 
         // Hover effect
         if (hovered)
@@ -164,46 +158,35 @@ void draw_menuscreen(void)
         DrawRectangleLinesEx(buttons[i], 2, BLACK);
 
         // Button text
-        int fontSize = (i == 1) ? 36 : 22;
+        int font_size = (i == 1) ? 36 : 22;
 
-        while (MeasureText(labels[i], fontSize) >
-               buttons[i].width - 20 && fontSize > 10)
+        while (MeasureText(labels[i], font_size) > buttons[i].width - 20 && font_size > 10)
         {
-            fontSize--;
+            font_size--;
         }
 
-        DrawText(
-            labels[i],
-            buttons[i].x + buttons[i].width / 2 -
-                MeasureText(labels[i], fontSize) / 2,
-            buttons[i].y + buttons[i].height / 2 -
-                fontSize / 2,
-            fontSize,
-            BLACK
-        );
+        DrawText(labels[i], buttons[i].x + buttons[i].width / 2 - MeasureText(labels[i], font_size) / 2,
+            buttons[i].y + buttons[i].height / 2 - font_size / 2, font_size, BLACK);
     }
 }
 
 
 void update_how_to_play_screen(void)
 {
-    Camera2D camera = GetHowToPlayCamera();
+    Camera2D camera = get_how_to_play_camera();
 
     // Back button in original 800x450 coordinates
-    backButton = (Rectangle) {
+    back_button = (Rectangle) 
+    {
         270, 369, 260, 42
     };
 
     // Convert actual mouse position to scaled screen coordinates
-    Vector2 mousePosition = GetScreenToWorld2D(
-        GetMousePosition(), camera
-    );
+    Vector2 mouse_position = GetScreenToWorld2D(GetMousePosition(), camera);
 
-    if (
-        IsKeyPressed(KEY_ESCAPE) ||
+    if (IsKeyPressed(KEY_ESCAPE) ||
         (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) &&
-         CheckCollisionPointRec(mousePosition, backButton))
-    )
+        CheckCollisionPointRec(mouse_position, back_button)))
     {
         screen = screen_menu;
     }
@@ -214,30 +197,20 @@ void draw_how_to_playScreen(void)
 {
     ClearBackground(RAYWHITE);
 
-    Camera2D camera = GetHowToPlayCamera();
+    Camera2D camera = get_how_to_play_camera();
 
     BeginMode2D(camera);
 
     // Original design dimensions: 800x450
 
     // Outer and inner borders
-    DrawRectangleLinesEx(
-        (Rectangle){12, 12, 776, 426},
-        2, BLACK
-    );
+    DrawRectangleLinesEx((Rectangle){12, 12, 776, 426}, 2, BLACK);
 
-    DrawRectangleLinesEx(
-        (Rectangle){19, 19, 762, 412},
-        1, DARKGRAY
-    );
+    DrawRectangleLinesEx((Rectangle){19, 19, 762, 412}, 1, DARKGRAY);
 
     // Title
     const char *title = "HOW TO PLAY";
-    DrawText(
-        title,
-        400 - MeasureText(title, 34) / 2,
-        30, 34, BLACK
-    );
+    DrawText(title, 400 - MeasureText(title, 34) / 2, 30, 34, BLACK);
 
     // Decorative divider
     DrawLine(40, 77, 760, 77, BLACK);
@@ -245,38 +218,20 @@ void draw_how_to_playScreen(void)
     DrawCircle(760, 77, 4, BLACK);
 
     // Objective
-    const char *objectiveTitle = "OBJECTIVE";
-    DrawText(
-        objectiveTitle,
-        400 - MeasureText(objectiveTitle, 19) / 2,
-        88, 19, BLACK
-    );
+    const char *objective_title = "OBJECTIVE";
+    DrawText(objective_title, 400 - MeasureText(objective_title, 19) / 2, 88, 19, BLACK);
 
-    const char *objective =
-        "Be the first player to score 3 points to win!";
+    const char *objective = "Be the first player to score 3 points to win!";
 
-    DrawText(
-        objective,
-        400 - MeasureText(objective, 15) / 2,
-        112, 15, DARKGRAY
-    );
+    DrawText(objective, 400 - MeasureText(objective, 15) / 2, 112, 15, DARKGRAY);
 
     // Controls
-    const char *controlsTitle = "CONTROLS";
-    DrawText(
-        controlsTitle,
-        400 - MeasureText(controlsTitle, 19) / 2,
-        139, 19, BLACK
-    );
+    const char *controls_title = "CONTROLS";
+    DrawText(controls_title, 400 - MeasureText(controls_title, 19) / 2, 139, 19, BLACK);
 
-    const char *controls =
-        "PLAYER 1: W, A, S, D     |     PLAYER 2: ARROW KEYS";
+    const char *controls = "PLAYER 1: W, A, S, D     |     PLAYER 2: ARROW KEYS";
 
-    DrawText(
-        controls,
-        400 - MeasureText(controls, 15) / 2,
-        163, 15, DARKGRAY
-    );
+    DrawText(controls, 400 - MeasureText(controls, 15) / 2, 163, 15, DARKGRAY);
 
     // Second divider
     DrawLine(40, 190, 760, 190, BLACK);
@@ -289,65 +244,37 @@ void draw_how_to_playScreen(void)
 
     // Buffs
     DrawText("SPEED-UP", 45, 231, 15, BLACK);
-    DrawText(
-        "Temporarily increases racket speed.",
-        45, 251, 12, DARKGRAY
-    );
+    DrawText("Temporarily increases racket speed.", 45, 251, 12, DARKGRAY);
 
     DrawText("GHOST BALL", 45, 277, 15, BLACK);
-    DrawText(
-        "Makes the ball translucent and harder to track.",
-        45, 297, 12, DARKGRAY
-    );
+    DrawText("Makes the ball translucent and harder to track.", 45, 297, 12, DARKGRAY);
 
     DrawText("EXTENDED RACKET", 45, 323, 15, BLACK);
-    DrawText(
-        "Temporarily increases racket size.",
-        45, 343, 12, DARKGRAY
-    );
+    DrawText("Temporarily increases racket size.", 45, 343, 12, DARKGRAY);
 
     // Debuffs
     DrawText("SLOW DOWN", 420, 231, 15, BLACK);
-    DrawText(
-        "Reduces your opponent's racket speed.",
-        420, 251, 12, DARKGRAY
-    );
+    DrawText("Reduces your opponent's racket speed.", 420, 251, 12, DARKGRAY);
 
     DrawText("INVERT CONTROLS", 420, 277, 15, BLACK);
-    DrawText(
-        "Reverses your opponent's directional inputs.",
-        420, 297, 12, DARKGRAY
-    );
+    DrawText("Reverses your opponent's directional inputs.", 420, 297, 12, DARKGRAY);
 
-    DrawText("freeze", 420, 323, 15, BLACK);
-    DrawText(
-        "Prevents your opponent's racket from moving.",
-        420, 343, 12, DARKGRAY
-    );
+    DrawText("FREEZE", 420, 323, 15, BLACK);
+    DrawText("Prevents your opponent's racket from moving.", 420, 343, 12, DARKGRAY);
 
     // Back button
-    bool hovered = CheckCollisionPointRec(
-        GetScreenToWorld2D(GetMousePosition(), camera),
-        backButton
-    );
+    bool hovered = CheckCollisionPointRec(GetScreenToWorld2D(GetMousePosition(), camera), back_button);
 
     if (hovered)
-        DrawRectangleRec(backButton, LIGHTGRAY);
+        DrawRectangleRec(back_button, LIGHTGRAY);
 
-    DrawRectangleLinesEx(backButton, 2, BLACK);
+    DrawRectangleLinesEx(back_button, 2, BLACK);
 
     const char *back = "BACK";
-    int backSize = 14;
+    int back_size = 14;
 
-    DrawText(
-        back,
-        backButton.x + backButton.width / 2 -
-            MeasureText(back, backSize) / 2,
-        backButton.y + backButton.height / 2 -
-            backSize / 2,
-        backSize,
-        BLACK
-    );
+    DrawText(back, back_button.x + back_button.width / 2 - MeasureText(back, back_size) / 2,
+        back_button.y + back_button.height / 2 - back_size / 2, back_size, BLACK);
 
     EndMode2D();
 }

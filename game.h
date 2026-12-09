@@ -38,10 +38,8 @@ void draw_game_over(void);
 void draw_background(void);
 void draw_divider(int y);
 
-void draw_centered_text(
-    const char *text, int y, int size);
+void draw_centered_text(const char *text, int y, int size);
 
-bool draw_button(
-    const char *text, Rectangle button);
+bool draw_button(const char *text, Rectangle button);
 
 #endif

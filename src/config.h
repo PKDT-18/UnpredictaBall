@@ -24,6 +24,6 @@
 
 #define PLAYER_SPEED 5.0f
 
-static const Vector2 playerSize = {10.0f, 70.0f};
+static const Vector2 player_size = {10.0f, 70.0f};
 
-#endif //UNPREDICTABALL_CONFIG_H
+#endif

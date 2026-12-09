@@ -18,23 +18,20 @@ void init_game()
     pause_frames = 0;
 
     // Players
-    p1 = (PLAYER) {
-        {10, GetScreenHeight()/2 - playerSize.y/2},
-        0,
-        false
+    p1 = (PLAYER) 
+    {
+        {10, GetScreenHeight()/2 - player_size.y/2}, 0, false
     };
 
-    p2 = (PLAYER) {
-        {GetScreenWidth() - playerSize.x - 10,
-         GetScreenHeight()/2 - playerSize.y/2},
-        0,
-        false
+    p2 = (PLAYER) 
+    {
+        {GetScreenWidth() - player_size.x - 10, GetScreenHeight()/2 - player_size.y/2}, 0, false
     };
 
     // Ball
-    ball_position = (Vector2) {
-        GetScreenWidth()/2,
-        GetScreenHeight()/2
+    ball_position = (Vector2) 
+    {
+        GetScreenWidth()/2, GetScreenHeight()/2
     };
 
     ball_speed = DEFAULT_BALL_SPEED;
@@ -45,13 +42,11 @@ void init_game()
     wall_beep = LoadSound("resources/wall_beep.wav");
 
     // Power-ups
-    powerup_players[0] = (POWERUP_PLAYER) {
-        PLAYER_SPEED,
-        playerSize.y,
-        PLAYER_SPEED,
-        playerSize.y,
-        0,
-        0
+    powerup_players[0] = (POWERUP_PLAYER)
+    {
+        PLAYER_SPEED, player_size.y,
+        PLAYER_SPEED, player_size.y,
+        0, 0
     };
 
     powerup_players[1] = powerup_players[0];
@@ -68,23 +63,20 @@ void reset_match()
     powerup_orb.spawn_timer = POWERUP_RESPAWN_TIME;
 
     // Reset scores and player positions
-    p1 = (PLAYER) {
-        {10, GetScreenHeight()/2 - playerSize.y/2},
-        0,
-        false
+    p1 = (PLAYER) 
+    {
+        {10, GetScreenHeight()/2 - player_size.y/2}, 0, false
     };
 
-    p2 = (PLAYER) {
-        {GetScreenWidth() - playerSize.x - 10,
-         GetScreenHeight()/2 - playerSize.y/2},
-        0,
-        false
+    p2 = (PLAYER) 
+    {
+        {GetScreenWidth() - player_size.x - 10, GetScreenHeight()/2 - player_size.y/2}, 0, false
     };
 
     // Reset ball
-    ball_position = (Vector2) {
-        GetScreenWidth()/2,
-        GetScreenHeight()/2
+    ball_position = (Vector2) 
+    {
+        GetScreenWidth()/2, GetScreenHeight()/2
     };
 
     ball_speed = DEFAULT_BALL_SPEED;
@@ -107,7 +99,8 @@ void update_frame()
         ToggleFullscreen();
     }
 
-    switch (screen) {
+    switch (screen) 
+    {
         case screen_welcome:
             update_welcomescreen();
             break;
@@ -116,7 +109,7 @@ void update_frame()
             update_menuscreen();
             break;
 
-        case SCREEN_how_to_play:
+        case screen_how_to_play:
             update_how_to_play_screen();
             break;
 
@@ -132,9 +125,9 @@ void update_frame()
             update_pausescreen();
             break;
 
-        case SCREEN_game_over:
-        updategame_overscreen();
-        break;
+        case screen_game_over:
+            updategame_overscreen();
+            break;
 
         default:
             break;
@@ -143,7 +136,8 @@ void update_frame()
 
 void draw_frame()
 {
-    switch (screen) {
+    switch (screen) 
+    {
         case screen_welcome:
             draw_welcomescreen();
             break;
@@ -152,7 +146,7 @@ void draw_frame()
             draw_menuscreen();
             break;
 
-        case SCREEN_how_to_play:
+        case screen_how_to_play:
             draw_how_to_playScreen();
             break;
 
@@ -170,10 +164,10 @@ void draw_frame()
             draw_pausescreen();
             break;
 
-        case SCREEN_game_over:
-        drawgame_overscreen();
-        break;
-        default:
+        case screen_game_over:
+            drawgame_overscreen();
+            break;
+            default:
             break;
     }
 }

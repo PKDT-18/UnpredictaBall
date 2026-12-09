@@ -52,7 +52,5 @@ void award_point(int player)
 // Display the current score
 void draw_score(void)
 {
-    draw_centered_text(
-        TextFormat("%d - %d", player1_score, player2_score),
-        180, 60);
+    draw_centered_text(TextFormat("%d - %d", player1_score, player2_score), 180, 60);
 }

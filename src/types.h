@@ -13,11 +13,11 @@ typedef struct PLAYER {
 typedef enum SCREEN {
     screen_welcome,
     screen_menu,
-    SCREEN_how_to_play,
+    screen_how_to_play,
     screen_game,
     screen_pause,
     screen_point,
-    SCREEN_game_over
+    screen_game_over
 } SCREEN;
 
 typedef enum MODE {

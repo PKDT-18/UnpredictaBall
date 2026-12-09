@@ -17,7 +17,7 @@ extern float ball_speed;
  * @param fontsize Size of the font
  * @return The X coordinate to center the text
  */
-int text_center_x(const char *text, int fontsize);
+int text_centerx(const char *text, int fontsize);
 
 /**
  * Computes the screen center in Y for fontsize.
@@ -25,7 +25,7 @@ int text_center_x(const char *text, int fontsize);
  * @param fontsize Size of the font
  * @return The Y coordinate to center the text
  */
-int text_center_y(int fontsize);
+int text_centery(int fontsize);
 
 /**
  * Initialize the ball direction with the given angle in radians.
@@ -42,4 +42,4 @@ void init_ball_direction(Vector2 *dir, float angle);
  */
 void center_player_y(PLAYER *player);
 
-#endif //UNPREDICTABALL_UTILS_H
+#endif

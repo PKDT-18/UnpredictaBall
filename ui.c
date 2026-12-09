@@ -1,8 +1,7 @@
 #include "game.h"
 
 // Center text horizontally
-void draw_centered_text(
-    const char *text, int y, int size)
+void draw_centered_text(const char *text, int y, int size)
 {
     int width = MeasureText(text, size);
 
@@ -33,19 +32,15 @@ void draw_divider(int y)
 
     DrawCircle(75, y, 7, BLACK);
 
-    DrawCircle(
-        screen_width - 75, y, 7, BLACK);
+    DrawCircle(screen_width - 75, y, 7, BLACK);
 }
 
 // Button design and mouse detection
-bool draw_button(
-    const char *text, Rectangle button)
+bool draw_button(const char *text, Rectangle button)
 {
-    bool hover = CheckCollisionPointRec(
-        GetMousePosition(), button);
+    bool hover = CheckCollisionPointRec(GetMousePosition(), button);
 
-    DrawRectangleRec(
-        button, hover ? LIGHTGRAY : WHITE);
+    DrawRectangleRec(button, hover ? LIGHTGRAY : WHITE);
 
     DrawRectangleLinesEx(button, 2, BLACK);
 
@@ -57,6 +52,5 @@ bool draw_button(
         button.y + (button.height - size) / 2,
         size, BLACK);
 
-    return hover &&
-        IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+    return hover && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 }

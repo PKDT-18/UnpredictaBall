@@ -72,4 +72,4 @@ void drawpoint_screen();
 void updategame_overscreen(void);
 void drawgame_overscreen(void);
 
-#endif //UNPREDICTABALL_GAME_H
+#endif
