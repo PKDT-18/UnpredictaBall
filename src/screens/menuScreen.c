@@ -115,17 +115,17 @@ void draw_menu_screen(void)
 
     // Game title
     const char *title = "UNPREDICTABALL";
-    int title_size = 80;
+    int title_size = 70;
 
     DrawText(title, screen_width / 2 - MeasureText(title, title_size) / 2,
         screen_height * 0.35f, title_size, BLACK);
 
     // Tagline
     const char *tagline = "Expect the Unexpected!";
-    int tagline_size = 45;
+    int tagline_size = 40;
 
     DrawText(tagline, screen_width / 2 - MeasureText(tagline, tagline_size) / 2,
-        screen_height * 0.48f, tagline_size, BLACK);
+        screen_height * 0.48f, tagline_size, DARKGRAY);
 
     // Button labels and positions
     const char *labels[] = 

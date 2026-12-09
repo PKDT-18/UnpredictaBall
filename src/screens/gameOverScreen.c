@@ -52,7 +52,7 @@ void draw_game_over_screen(void)
     int screen_height = GetScreenHeight();
 
     const char *title = "GAME OVER!";
-    int title_size = 120;
+    int title_size = 80;
 
     DrawText(title,
         screen_width / 2 - MeasureText(title, title_size) / 2,
