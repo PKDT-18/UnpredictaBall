@@ -1,6 +1,39 @@
 #include "../game.h"
+#define SOUND_COOLDOWN 1.0
+
+static double last_player_beep_time = -SOUND_COOLDOWN;
+static double last_wall_beep_time = -SOUND_COOLDOWN;
+
+// Play sound only if its cooldown has finished
+static void play_sound_with_cooldown(Sound sound, double *last_play_time)
+{
+    double current_time = GetTime();
+
+    if (current_time - *last_play_time >= SOUND_COOLDOWN)
+    {
+        PlaySound(sound);
+        *last_play_time = current_time;
+    }
+}
 
 static float bounce_angle, ball_relative_y;
+
+// Reset player positions after a point is scored
+static void reset_player_positions()
+{
+    float margin = GetScreenWidth() * 0.0125f;
+
+    if (margin < 8.0f) margin = 8.0f;
+    if (margin > 30.0f) margin = 30.0f;
+
+    float player_y = (GetScreenHeight() - player_size.y) / 2.0f;
+
+    p1.position.x = margin;
+    p1.position.y = player_y;
+
+    p2.position.x = GetScreenWidth() - player_size.x - margin;
+    p2.position.y = player_y;
+}
 
 void update_game_screen()
 {
@@ -218,7 +251,7 @@ void update_game_screen()
 
     if (p1.colliding) 
     {
-        PlaySound(player_beep);
+        play_sound_with_cooldown(player_beep, &last_player_beep_time);
 
         ball_relative_y = ball_position.y -
             (p1.position.y + powerup_players[0].size / 2);
@@ -234,7 +267,7 @@ void update_game_screen()
     } 
     else if (p2.colliding) 
     {
-        PlaySound(player_beep);
+        play_sound_with_cooldown(player_beep, &last_player_beep_time);
 
         ball_relative_y = ball_position.y -
             (p2.position.y + powerup_players[1].size / 2);
@@ -262,8 +295,7 @@ void update_game_screen()
         ball_speed = DEFAULT_BALL_SPEED;
         init_ball_direction(&ball_direction, 3*PI/4 + GetRandomValue(0, 1)*PI/2);
 
-        center_player_y(&p1);
-        center_player_y(&p2);
+        reset_player_positions();
 
         if (p1.score >= 3) 
         {
@@ -288,8 +320,7 @@ void update_game_screen()
         ball_speed = DEFAULT_BALL_SPEED;
         init_ball_direction(&ball_direction, -PI/4 + GetRandomValue(0, 1)*PI/2);
 
-        center_player_y(&p1);
-        center_player_y(&p2);
+        reset_player_positions();
 
         if (p2.score >= 3) 
         {
@@ -305,7 +336,7 @@ void update_game_screen()
     // Check walls collision for bouncing
     if ((ball_position.y >= (GetScreenHeight() - BALLRADIUS)) || (ball_position.y <= BALLRADIUS)) 
     {
-        PlaySound(wall_beep);
+        play_sound_with_cooldown(wall_beep, &last_wall_beep_time);
         ball_direction.y *= -1.0f;
     }
 

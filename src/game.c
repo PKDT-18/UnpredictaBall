@@ -18,14 +18,21 @@ void init_game()
     pause_frames = 0;
 
     // Players
-    p1 = (PLAYER) 
+    float margin = GetScreenWidth() * 0.0125f;
+
+    if (margin < 8.0f) margin = 8.0f;
+    if (margin > 30.0f) margin = 30.0f;
+
+    float player_y = (GetScreenHeight() - player_size.y) / 2.0f;
+
+    p1 = (PLAYER)
     {
-        {10, GetScreenHeight()/2 - player_size.y/2}, 0, false
+        {margin, player_y}, 0, false
     };
 
-    p2 = (PLAYER) 
+    p2 = (PLAYER)
     {
-        {GetScreenWidth() - player_size.x - 10, GetScreenHeight()/2 - player_size.y/2}, 0, false
+        {GetScreenWidth() - player_size.x - margin, player_y}, 0, false
     };
 
     // Ball
@@ -63,14 +70,21 @@ void reset_match()
     powerup_orb.spawn_timer = POWERUP_RESPAWN_TIME;
 
     // Reset scores and player positions
-    p1 = (PLAYER) 
+    float margin = GetScreenWidth() * 0.0125f;
+
+    if (margin < 8.0f) margin = 8.0f;
+    if (margin > 30.0f) margin = 30.0f;
+
+    float player_y = (GetScreenHeight() - player_size.y) / 2.0f;
+
+    p1 = (PLAYER)
     {
-        {10, GetScreenHeight()/2 - player_size.y/2}, 0, false
+        {margin, player_y}, 0, false
     };
 
-    p2 = (PLAYER) 
+    p2 = (PLAYER)
     {
-        {GetScreenWidth() - player_size.x - 10, GetScreenHeight()/2 - player_size.y/2}, 0, false
+        {GetScreenWidth() - player_size.x - margin, player_y}, 0, false
     };
 
     // Reset ball
