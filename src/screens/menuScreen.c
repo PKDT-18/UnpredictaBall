@@ -15,9 +15,9 @@ Rectangle back_button;
 // How to Play screen scaling
 static Camera2D get_how_to_play_camera(void)
 {
-    float scalex = GetScreenWidth() / 800.0f;
-    float scaley = GetScreenHeight() / 450.0f;
-    float scale = (scalex < scaley) ? scalex : scaley;
+    float scale_x = GetScreenWidth() / 800.0f;
+    float scale_y = GetScreenHeight() / 450.0f;
+    float scale = (scale_x < scale_y) ? scale_x : scale_y;
 
     Camera2D camera = { 0 };
 
@@ -34,7 +34,7 @@ static Camera2D get_how_to_play_camera(void)
 }
 
 
-void update_menuscreen(void)
+void update_menu_screen(void)
 {
     int screen_width = GetScreenWidth();
     int screen_height = GetScreenHeight();
@@ -55,26 +55,26 @@ void update_menuscreen(void)
 
     // Centered button positions
     float total_width = (button_width * 3) + (button_gap * 2);
-    float startx = (screen_width - total_width) / 2.0f;
-    float buttony = screen_height * 0.64f;
+    float start_x = (screen_width - total_width) / 2.0f;
+    float button_y = screen_height * 0.64f;
 
     how_to_play_button = (Rectangle) 
     {
-        startx, buttony, button_width, button_height
+        start_x, button_y, button_width, button_height
     };
 
     play_button = (Rectangle) 
     {
-        startx + button_width + button_gap,
-        buttony,
+        start_x + button_width + button_gap,
+        button_y,
         button_width,
         button_height
     };
 
     exit_button = (Rectangle) 
     {
-        startx + (button_width + button_gap) * 2,
-        buttony,
+        start_x + (button_width + button_gap) * 2,
+        button_y,
         button_width,
         button_height
     };
@@ -106,7 +106,7 @@ void update_menuscreen(void)
 }
 
 
-void draw_menuscreen(void)
+void draw_menu_screen(void)
 {
     ClearBackground(RAYWHITE);
 
@@ -193,7 +193,7 @@ void update_how_to_play_screen(void)
 }
 
 
-void draw_how_to_playScreen(void)
+void draw_how_to_play_screen(void)
 {
     ClearBackground(RAYWHITE);
 

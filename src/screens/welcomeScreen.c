@@ -1,6 +1,6 @@
 #include "../game.h"
 
-void update_welcomescreen(void)
+void update_welcome_screen(void)
 {
     // Press any key to continue
     if (GetKeyPressed() != 0)
@@ -9,7 +9,7 @@ void update_welcomescreen(void)
     }
 }
 
-void draw_welcomescreen(void)
+void draw_welcome_screen(void)
 {
     const char *title = "UNPREDICTABALL";
     const char *tagline = "Expect the Unexpected!";
@@ -32,12 +32,12 @@ void draw_welcomescreen(void)
     DrawText(tagline, screen_width / 2 - MeasureText(tagline, tagline_size) / 2, screen_height * 0.45f, tagline_size, BLACK);
 
     // Introductory message
-    int messageSize = 20;
+    int message_size = 20;
 
-    DrawText(message, screen_width / 2 - MeasureText(message, messageSize) / 2, screen_height * 0.65f, messageSize, DARKGRAY);
+    DrawText(message, screen_width / 2 - MeasureText(message, message_size) / 2, screen_height * 0.65f, message_size, DARKGRAY);
 
     // Continue prompt
-    int promptSize = 18;
+    int prompt_size = 18;
 
-    DrawText(prompt, screen_width / 2 - MeasureText(prompt, promptSize) / 2, screen_height * 0.70f, promptSize, BLACK);
+    DrawText(prompt, screen_width / 2 - MeasureText(prompt, prompt_size) / 2, screen_height * 0.70f, prompt_size, BLACK);
 }

@@ -51,25 +51,25 @@ void reset_match(void);
 // Update & Draw functions
 //--------------------------------------------------
 
-void update_welcomescreen(void);
-void draw_welcomescreen(void);
+void update_welcome_screen(void);
+void draw_welcome_screen(void);
 
 void update_how_to_play_screen(void);
-void draw_how_to_playScreen(void);
+void draw_how_to_play_screen(void);
 
-void update_menuscreen();
-void draw_menuscreen();
+void update_menu_screen();
+void draw_menu_screen();
 
-void update_gamescreen();
-void draw_gamescreen();
+void update_game_screen();
+void draw_game_screen();
 
-void update_pausescreen();
-void draw_pausescreen();
+void update_pause_screen();
+void draw_pause_screen();
 
-void updatepoint_screen();
-void drawpoint_screen();
+void update_point_screen();
+void draw_point_screen();
 
-void updategame_overscreen(void);
-void drawgame_overscreen(void);
+void update_game_over_screen(void);
+void draw_game_over_screen(void);
 
 #endif

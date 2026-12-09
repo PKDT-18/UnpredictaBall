@@ -2,7 +2,7 @@
 
 static float bounce_angle, ball_relative_y;
 
-void update_gamescreen()
+void update_game_screen()
 {
     ++frames_counter;
 
@@ -24,7 +24,7 @@ void update_gamescreen()
     powerup_update(&powerup_system, delta_time, powerup_players, &powerup_ball);
     
     // Player movement
-    float centerx = GetScreenWidth() / 2.0f;
+    float center_x = GetScreenWidth() / 2.0f;
     int invert1 = powerup_players[0].invert_controls ? -1 : 1;
     int invert2 = powerup_players[1].invert_controls ? -1 : 1;
 
@@ -96,12 +96,12 @@ void update_gamescreen()
     if (p1.position.x < 0)
         p1.position.x = 0;
 
-    if (p1.position.x + player_size.x > centerx)
-        p1.position.x = centerx - player_size.x;
+    if (p1.position.x + player_size.x > center_x)
+        p1.position.x = center_x - player_size.x;
 
     // PLAYER 2 boundaries: right half
-    if (p2.position.x < centerx)
-        p2.position.x = centerx;
+    if (p2.position.x < center_x)
+        p2.position.x = center_x;
 
     if (p2.position.x + player_size.x > GetScreenWidth())
         p2.position.x = GetScreenWidth() - player_size.x;
@@ -317,7 +317,7 @@ void update_gamescreen()
 }
 
 
-void draw_gamescreen()
+void draw_game_screen()
 {
     int screen_width = GetScreenWidth();
     int screen_height = GetScreenHeight();
@@ -360,11 +360,11 @@ void draw_gamescreen()
         10, score_size, WHITE);
 
     // Dotted center divider
-    int centerx = screen_width / 2;
+    int center_x = screen_width / 2;
 
     for (int y = 67; y < screen_height - 80; y += 7)
     {
-        DrawCircle(centerx, y, 1.5f, WHITE);
+        DrawCircle(center_x, y, 1.5f, WHITE);
     }
 
     // Drawing ball

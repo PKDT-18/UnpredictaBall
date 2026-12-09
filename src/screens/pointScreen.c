@@ -1,6 +1,6 @@
 #include "../game.h"
 
-void updatepoint_screen()
+void update_point_screen()
 {
     if (--pause_frames <= 0)
     {
@@ -8,7 +8,7 @@ void updatepoint_screen()
     }
 }
 
-void drawpoint_screen()
+void draw_point_screen()
 {
 
 }

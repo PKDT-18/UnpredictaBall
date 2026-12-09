@@ -11,21 +11,21 @@
 extern float ball_speed;
 
 /**
- * Computes the screen center in X for text with fontsize.
+ * Computes the screen center in X for text with font_size.
  *
  * @param text Text to center
- * @param fontsize Size of the font
+ * @param font_size Size of the font
  * @return The X coordinate to center the text
  */
-int text_centerx(const char *text, int fontsize);
+int text_center_x(const char *text, int font_size);
 
 /**
- * Computes the screen center in Y for fontsize.
+ * Computes the screen center in Y for font_size.
  *
- * @param fontsize Size of the font
+ * @param font_size Size of the font
  * @return The Y coordinate to center the text
  */
-int text_centery(int fontsize);
+int text_center_y(int font_size);
 
 /**
  * Initialize the ball direction with the given angle in radians.

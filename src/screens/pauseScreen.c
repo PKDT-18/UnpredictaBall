@@ -1,7 +1,7 @@
 
 #include "../game.h"
 
-void update_pausescreen()
+void update_pause_screen()
 {
     if ( IsKeyPressed(KEY_ESCAPE) ||
         IsGamepadButtonPressed(0, GAMEPAD_BUTTON_MIDDLE_RIGHT) ||
@@ -24,7 +24,7 @@ void update_pausescreen()
     if (font_size > 42) font_size = 42;
 
     int spacing = (int)(font_size * 1.8f);
-    int starty = GetScreenHeight() / 2 - 50;
+    int start_y = GetScreenHeight() / 2 - 50;
 
     Vector2 mouse = GetMousePosition();
 
@@ -32,7 +32,7 @@ void update_pausescreen()
     {
         int text_width = MeasureText(options[i], font_size);
         int x = (GetScreenWidth() - text_width) / 2;
-        int y = starty + (i * spacing);
+        int y = start_y + (i * spacing);
 
         Rectangle button = 
         {
@@ -65,7 +65,7 @@ void update_pausescreen()
     }
 }
 
-void draw_pausescreen()
+void draw_pause_screen()
 {
     const char *options[] = 
     {
@@ -89,9 +89,9 @@ void draw_pausescreen()
     if (title_size > 65) title_size = 65;
 
     int spacing = (int)(font_size * 1.8f);
-    int starty = screen_height / 2 - 50;
+    int start_y = screen_height / 2 - 50;
 
-    DrawText("Pause", (screen_width - MeasureText("Pause", title_size)) / 2, starty - title_size - 35, title_size, WHITE);
+    DrawText("Pause", (screen_width - MeasureText("Pause", title_size)) / 2, start_y - title_size - 35, title_size, WHITE);
 
     Vector2 mouse = GetMousePosition();
 
@@ -99,7 +99,7 @@ void draw_pausescreen()
     {
         int text_width = MeasureText(options[i], font_size);
         int x = (screen_width - text_width) / 2;
-        int y = starty + (i * spacing);
+        int y = start_y + (i * spacing);
 
         Rectangle button = 
         {

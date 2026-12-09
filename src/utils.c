@@ -1,13 +1,13 @@
 #include "utils.h"
 
-int text_centerx(const char *text, int fontsize)
+int text_center_x(const char *text, int font_size)
 {
-    return GetScreenWidth()/2 - MeasureText(text, fontsize)/2;
+    return GetScreenWidth()/2 - MeasureText(text, font_size)/2;
 }
 
-int text_centery(int fontsize)
+int text_center_y(int font_size)
 {
-    return GetScreenHeight()/2 - fontsize/2;
+    return GetScreenHeight()/2 - font_size/2;
 }
 
 void init_ball_direction(Vector2 *speed, float angle)

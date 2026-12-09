@@ -8,27 +8,27 @@ static Rectangle play_again_button;
 static Rectangle main_menu_button;
 static Rectangle exit_button;
 
-void updategame_overscreen(void)
+void update_game_over_screen(void)
 {
     int screen_width = GetScreenWidth();
     int screen_height = GetScreenHeight();
 
     float total_width = (BUTTON_WIDTH * 3) + (BUTTON_GAP * 2);
-    float startx = (screen_width - total_width) / 2.0f;
-    float buttony = screen_height * 0.78f;
+    float start_x = (screen_width - total_width) / 2.0f;
+    float button_y = screen_height * 0.78f;
 
-    play_again_button = (Rectangle){startx, buttony, BUTTON_WIDTH, BUTTON_HEIGHT};
+    play_again_button = (Rectangle){start_x, button_y, BUTTON_WIDTH, BUTTON_HEIGHT};
 
     main_menu_button = (Rectangle)
     {
-        startx + BUTTON_WIDTH + BUTTON_GAP,
-        buttony, BUTTON_WIDTH, BUTTON_HEIGHT
+        start_x + BUTTON_WIDTH + BUTTON_GAP,
+        button_y, BUTTON_WIDTH, BUTTON_HEIGHT
     };
 
     exit_button = (Rectangle)
     {
-        startx + (BUTTON_WIDTH + BUTTON_GAP) * 2,
-        buttony, BUTTON_WIDTH, BUTTON_HEIGHT
+        start_x + (BUTTON_WIDTH + BUTTON_GAP) * 2,
+        button_y, BUTTON_WIDTH, BUTTON_HEIGHT
     };
 
     Vector2 mouse_position = GetMousePosition();
@@ -44,7 +44,7 @@ void updategame_overscreen(void)
     }
 }
 
-void drawgame_overscreen(void)
+void draw_game_over_screen(void)
 {
     ClearBackground(RAYWHITE);
 

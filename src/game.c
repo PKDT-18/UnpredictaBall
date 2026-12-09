@@ -102,11 +102,11 @@ void update_frame()
     switch (screen) 
     {
         case screen_welcome:
-            update_welcomescreen();
+            update_welcome_screen();
             break;
 
         case screen_menu:
-            update_menuscreen();
+            update_menu_screen();
             break;
 
         case screen_how_to_play:
@@ -114,19 +114,19 @@ void update_frame()
             break;
 
         case screen_game:
-            update_gamescreen();
+            update_game_screen();
             break;
 
         case screen_point:
-            updatepoint_screen();
+            update_point_screen();
             break;
 
         case screen_pause:
-            update_pausescreen();
+            update_pause_screen();
             break;
 
         case screen_game_over:
-            updategame_overscreen();
+            update_game_over_screen();
             break;
 
         default:
@@ -139,35 +139,36 @@ void draw_frame()
     switch (screen) 
     {
         case screen_welcome:
-            draw_welcomescreen();
+            draw_welcome_screen();
             break;
 
         case screen_menu:
-            draw_menuscreen();
+            draw_menu_screen();
             break;
 
         case screen_how_to_play:
-            draw_how_to_playScreen();
+            draw_how_to_play_screen();
             break;
 
         case screen_game:
-            draw_gamescreen();
+            draw_game_screen();
             break;
 
         case screen_point:
-            draw_gamescreen();
-            drawpoint_screen();
+            draw_game_screen();
+            draw_point_screen();
             break;
 
         case screen_pause:
-            draw_gamescreen();
-            draw_pausescreen();
+            draw_game_screen();
+            draw_pause_screen();
             break;
 
         case screen_game_over:
-            drawgame_overscreen();
+            draw_game_over_screen();
             break;
-            default:
+        
+        default:
             break;
     }
 }
