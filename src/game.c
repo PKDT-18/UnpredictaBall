@@ -5,6 +5,14 @@ POWERUP_PLAYER powerup_players[2];
 POWERUP_BALL powerup_ball;
 POWERUP_ORB powerup_orb;
 
+/**
+ * Purpose: Initializes the game state, players, ball, sounds, and power-up system.
+ *
+ * Parameters:
+ *   None.
+ *
+ * Returns: None.
+ */
 void init_game()
 {
     powerup_orb_init(&powerup_orb);
@@ -64,6 +72,14 @@ void init_game()
     powerup_init(&powerup_system, powerup_players, &powerup_ball);
 }
 
+/**
+ * Purpose: Resets the scores, player positions, ball, timers, and power-up state for a new match.
+ *
+ * Parameters:
+ *   None.
+ *
+ * Returns: None.
+ */
 void reset_match()
 {
     powerup_orb_init(&powerup_orb);
@@ -106,6 +122,14 @@ void reset_match()
     screen = screen_game;
 }
 
+/**
+ * Purpose: Updates the current game screen and handles global frame input.
+ *
+ * Parameters:
+ *   None.
+ *
+ * Returns: None.
+ */
 void update_frame()
 {
     if (IsKeyPressed(KEY_F11))
@@ -148,6 +172,14 @@ void update_frame()
     }
 }
 
+/**
+ * Purpose: Draws the content for the current game screen.
+ *
+ * Parameters:
+ *   None.
+ *
+ * Returns: None.
+ */
 void draw_frame()
 {
     switch (screen) 
@@ -187,6 +219,14 @@ void draw_frame()
     }
 }
 
+/**
+ * Purpose: Releases game audio resources before the application closes.
+ *
+ * Parameters:
+ *   None.
+ *
+ * Returns: None.
+ */
 void unload_game()
 {
     UnloadSound(player_beep);

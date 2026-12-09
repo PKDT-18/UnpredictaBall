@@ -27,6 +27,14 @@ float ball_speed;
 // sounds
 Sound player_beep, wall_beep;
 
+/**
+ * Purpose: Updates the game state and renders one frame.
+ *
+ * Parameters:
+ *   None.
+ *
+ * Returns: None.
+ */
 void update_draw_frame()
 {
     update_frame();
@@ -38,6 +46,16 @@ void update_draw_frame()
 
     EndDrawing();
 }
+
+/**
+ * Purpose: Initializes raylib and the game, runs the main game loop,
+ *          and releases resources before the application exits.
+ *
+ * Parameters:
+ *   None.
+ *
+ * Returns: 0 when the application exits successfully.
+ */
 
 int main()
 {
