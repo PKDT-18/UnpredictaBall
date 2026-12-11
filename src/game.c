@@ -9,7 +9,7 @@ POWERUP_ORB powerup_orb;
 Purpose: Initializes the game state, players, ball, sounds, and power-up system.
 Parameters: None.
 Returns: None.
- */
+*/
 void init_game()
 {
     powerup_orb_init(&powerup_orb);
@@ -73,7 +73,7 @@ void init_game()
 Purpose: Resets the scores, player positions, ball, timers, and power-up state for a new match.
 Parameters: None.
 Returns: None.
- */
+*/
 void reset_match()
 {
     powerup_orb_init(&powerup_orb);
@@ -120,7 +120,7 @@ void reset_match()
 Purpose: Updates the current game screen and handles global frame input.
 Parameters: None.
 Returns: None.
- */
+*/
 void update_frame()
 {
     if (IsKeyPressed(KEY_F11))
@@ -140,6 +140,10 @@ void update_frame()
 
         case screen_how_to_play:
             update_how_to_play_screen();
+            break;
+
+        case screen_about:
+            update_about_screen();
             break;
 
         case screen_game:
@@ -167,7 +171,7 @@ void update_frame()
 Purpose: Draws the content for the current game screen.
 Parameters: None.
 Returns: None.
- */
+*/
 void draw_frame()
 {
     switch (screen) 
@@ -182,6 +186,10 @@ void draw_frame()
 
         case screen_how_to_play:
             draw_how_to_play_screen();
+            break;
+
+        case screen_about:
+            draw_about_screen();
             break;
 
         case screen_game:

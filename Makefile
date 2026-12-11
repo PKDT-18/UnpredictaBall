@@ -387,7 +387,8 @@ PROJECT_SOURCE_FILES ?= \
     screens/menuScreen.c \
     screens/pauseScreen.c \
     screens/pointScreen.c \
-    screens/gameOverScreen.c
+    screens/gameOverScreen.c\
+    src/screens/aboutScreen.o
 
 # Define all object files from source files
 OBJS = $(patsubst %.c, $(SOURCES_PATH)/%.o, $(PROJECT_SOURCE_FILES))

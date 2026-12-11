@@ -42,4 +42,10 @@ void init_ball_direction(Vector2 *dir, float angle);
  */
 void center_player_y(PLAYER *player);
 
+// Drawing helper functions
+void draw_background(void);
+void draw_divider(int y);
+void draw_centered_text(const char *text, int y, int size);
+bool draw_button(const char *text, Rectangle button);
+
 #endif

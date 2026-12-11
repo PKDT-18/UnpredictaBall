@@ -17,7 +17,8 @@ typedef enum SCREEN {
     screen_game,
     screen_pause,
     screen_point,
-    screen_game_over
+    screen_game_over,
+    screen_about
 } SCREEN;
 
 typedef enum MODE {

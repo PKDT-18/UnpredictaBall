@@ -70,4 +70,13 @@ void draw_point_screen();
 void update_game_over_screen(void);
 void draw_game_over_screen(void);
 
+void update_about_screen(void);
+void draw_about_screen(void);
+
+// About screen drawing helpers
+void draw_background(void);
+void draw_divider(int y);
+void draw_centered_text(const char *text, int y, int size);
+bool draw_button(const char *text, Rectangle button);
+
 #endif

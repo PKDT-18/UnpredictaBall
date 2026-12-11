@@ -1,3 +1,4 @@
+
 #include "../game.h"
 
 // Button dimensions and positions
@@ -6,6 +7,7 @@
 #define BUTTON_GAP    20
 
 Rectangle how_to_play_button;
+Rectangle about_button;
 Rectangle play_button;
 Rectangle exit_button;
 Rectangle menu_heading;
@@ -37,7 +39,6 @@ static Camera2D get_how_to_play_camera(void)
     return camera;
 }
 
-
 /*
 Purpose: Calculates menu button positions and handles mouse and keyboard
     interactions for navigating the main menu.
@@ -57,12 +58,12 @@ void update_menu_screen(void)
     };
 
     // Button dimensions
-    float button_width = 170;
+    float button_width = 150;
     float button_height = 45;
-    float button_gap = 55;
+    float button_gap = 20;
 
     // Centered button positions
-    float total_width = (button_width * 3) + (button_gap * 2);
+    float total_width = (button_width * 4) + (button_gap * 3);
     float start_x = (screen_width - total_width) / 2.0f;
     float button_y = screen_height * 0.64f;
 
@@ -71,20 +72,22 @@ void update_menu_screen(void)
         start_x, button_y, button_width, button_height
     };
 
+    about_button = (Rectangle)
+    {
+        start_x + (button_width + button_gap) * 2,
+        button_y, button_width, button_height
+    };
+
     play_button = (Rectangle)
     {
         start_x + button_width + button_gap,
-        button_y,
-        button_width,
-        button_height
+        button_y, button_width, button_height
     };
 
     exit_button = (Rectangle)
     {
-        start_x + (button_width + button_gap) * 2,
-        button_y,
-        button_width,
-        button_height
+        start_x + (button_width + button_gap) * 3,
+        button_y, button_width, button_height
     };
 
     // Mouse interaction
@@ -94,12 +97,17 @@ void update_menu_screen(void)
     {
         if (CheckCollisionPointRec(mouse_position, how_to_play_button))
             screen = screen_how_to_play;
+
+        else if (CheckCollisionPointRec(mouse_position, about_button))
+            screen = screen_about;
+
         else if (CheckCollisionPointRec(mouse_position, play_button))
         {
             p1.score = 0;
             p2.score = 0;
             screen = screen_game;
         }
+
         else if (CheckCollisionPointRec(mouse_position, exit_button))
             CloseWindow();
     }
@@ -187,6 +195,7 @@ void draw_menu_screen(void)
     {
         "HOW TO PLAY?",
         "PLAY",
+        "ABOUT",
         "EXIT"
     };
 
@@ -194,12 +203,13 @@ void draw_menu_screen(void)
     {
         how_to_play_button,
         play_button,
+        about_button,
         exit_button
     };
 
     Vector2 mouse_position = GetMousePosition();
 
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < 4; i++)
     {
         bool hovered = CheckCollisionPointRec(mouse_position, buttons[i]);
 
@@ -213,15 +223,19 @@ void draw_menu_screen(void)
         DrawRectangleLinesEx(buttons[i], 2, BLACK);
 
         // Button text
-        int font_size = (i == 1) ? 36 : 22;
+        int font_size = (i == 0) ? 36 : 20;
 
-        while (MeasureText(labels[i], font_size) > buttons[i].width - 20 && font_size > 10)
+        while (MeasureText(labels[i], font_size) > buttons[i].width - 20
+               && font_size > 10)
         {
             font_size--;
         }
 
-        DrawText(labels[i], buttons[i].x + buttons[i].width / 2 - MeasureText(labels[i], font_size) / 2,
-            buttons[i].y + buttons[i].height / 2 - font_size / 2, font_size, BLACK);
+        DrawText(labels[i],
+            buttons[i].x + buttons[i].width / 2
+                - MeasureText(labels[i], font_size) / 2,
+            buttons[i].y + buttons[i].height / 2 - font_size / 2,
+            font_size, BLACK);
     }
 }
 
@@ -236,7 +250,7 @@ void update_how_to_play_screen(void)
     Camera2D camera = get_how_to_play_camera();
 
     // Back button in original 800x450 coordinates
-    back_button = (Rectangle) 
+    back_button = (Rectangle)
     {
         270, 369, 260, 42
     };
@@ -251,7 +265,6 @@ void update_how_to_play_screen(void)
         screen = screen_menu;
     }
 }
-
 
 /*
 Purpose: Draws the How to Play screen, including the objective, controls,
@@ -271,7 +284,6 @@ void draw_how_to_play_screen(void)
 
     // Outer and inner borders
     DrawRectangleLinesEx((Rectangle){12, 12, 776, 426}, 2, BLACK);
-
     DrawRectangleLinesEx((Rectangle){19, 19, 762, 412}, 1, DARKGRAY);
 
     // Title
@@ -288,7 +300,6 @@ void draw_how_to_play_screen(void)
     DrawText(objective_title, 400 - MeasureText(objective_title, 19) / 2, 88, 19, BLACK);
 
     const char *objective = "Be the first player to score 3 points to win!";
-
     DrawText(objective, 400 - MeasureText(objective, 15) / 2, 112, 15, DARKGRAY);
 
     // Controls
@@ -296,7 +307,6 @@ void draw_how_to_play_screen(void)
     DrawText(controls_title, 400 - MeasureText(controls_title, 19) / 2, 139, 19, BLACK);
 
     const char *controls = "PLAYER 1: W, A, S, D     |     PLAYER 2: ARROW KEYS";
-
     DrawText(controls, 400 - MeasureText(controls, 15) / 2, 163, 15, DARKGRAY);
 
     // Second divider

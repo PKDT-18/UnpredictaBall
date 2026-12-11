@@ -4,16 +4,15 @@
 /*
 Purpose: Applies active power-up effects to both players and the ball.
 Parameters:
-    system - Power-up system containing the remaining duration of each effect.
-    players - Array of the two players whose attributes will be updated.
-    ball - Pointer to the ball whose transparency may be modified.
+    System - Power-up system containing the remaining duration of each effect.
+    Players - Array of the two players whose attributes will be updated.
+    Ball - Pointer to the ball whose transparency may be modified.
 Returns: None.
- */
+*/
 static void apply_effects(
     const POWERUP_SYSTEM *system,
     POWERUP_PLAYER players[2],
-    POWERUP_BALL *ball
-)
+    POWERUP_BALL *ball)
 {
     int i;
     int ghost_active = 0;
@@ -50,16 +49,15 @@ static void apply_effects(
 /*
 Purpose: Initializes the power-up system and resets all active effects.
 Parameters:
-    system - Pointer to the power-up system to initialize.
-    players - Array of the two players whose attributes will be updated.
-    ball - Pointer to the ball whose transparency may be modified.
+    System - Pointer to the power-up system to initialize.
+    Players - Array of the two players whose attributes will be updated.
+    Ball - Pointer to the ball whose transparency may be modified.
 Returns: None.
- */
+*/
 void powerup_init(
     POWERUP_SYSTEM *system,
     POWERUP_PLAYER players[2],
-    POWERUP_BALL *ball
-)
+    POWERUP_BALL *ball)
 {
     int player;
     int type;
@@ -81,20 +79,19 @@ void powerup_init(
 /*
 Purpose: Applies a collected power-up to the collector or their opponent.
 Parameters:
-    system - Pointer to the power-up system.
-    collector - Index of the player who collected the power-up.
-    type - Type of power-up collected.
-    players - Array of the two players whose attributes will be updated.
-    ball - Pointer to the ball whose transparency may be modified.
+    System - Pointer to the power-up system.
+    Collector - Index of the player who collected the power-up.
+    Type - Type of power-up collected.
+    Players - Array of the two players whose attributes will be updated.
+    Ball - Pointer to the ball whose transparency may be modified.
 Returns: The type of collected power-up, or powerup_count if invalid.
- */
+*/
 POWERUP_TYPE powerup_collect(
     POWERUP_SYSTEM *system,
     int collector,
     POWERUP_TYPE type,
     POWERUP_PLAYER players[2],
-    POWERUP_BALL *ball
-)
+    POWERUP_BALL *ball)
 {
     int target;
 
@@ -121,18 +118,17 @@ POWERUP_TYPE powerup_collect(
 /*
 Purpose: Updates the remaining duration of active power-up effects.
 Parameters:
-    system - Pointer to the power-up system.
-    delta_seconds - Time elapsed since the previous update.
-    players - Array of the two players whose attributes will be updated.
-    ball - Pointer to the ball whose transparency may be modified.
+    System - Pointer to the power-up system.
+    DeltaSeconds - Time elapsed since the previous update.
+    Players - Array of the two players whose attributes will be updated.
+    Ball - Pointer to the ball whose transparency may be modified.
 Returns: None.
- */
+*/
 void powerup_update(
     POWERUP_SYSTEM *system,
     float delta_seconds,
     POWERUP_PLAYER players[2],
-    POWERUP_BALL *ball
-)
+    POWERUP_BALL *ball)
 {
     int player;
     int type;
@@ -157,15 +153,14 @@ void powerup_update(
     }
 
     apply_effects(system, players, ball);
-
 }
 
 /*
 Purpose: Initializes a power-up orb with default values.
 Parameters:
-    orb - Pointer to the power-up orb to initialize.
+    Orb - Pointer to the power-up orb to initialize.
 Returns: None.
- */
+*/
 void powerup_orb_init(POWERUP_ORB *orb)
 {
     if (orb == NULL)
@@ -181,9 +176,9 @@ void powerup_orb_init(POWERUP_ORB *orb)
 /*
 Purpose: Randomly selects a power-up type and position for an orb.
 Parameters:
-    orb - Pointer to the power-up orb to spawn.
+    Orb - Pointer to the power-up orb to spawn.
 Returns: None.
- */
+*/
 void powerup_orb_spawn(POWERUP_ORB *orb)
 {
     if (orb == NULL)
@@ -210,10 +205,10 @@ void powerup_orb_spawn(POWERUP_ORB *orb)
 /*
 Purpose: Updates an inactive orb's spawn timer and spawns it when ready.
 Parameters:
-    orb - Pointer to the power-up orb to update.
-    delta_seconds - Time elapsed since the previous update.
+    Orb - Pointer to the power-up orb to update.
+    Delta Seconds - Time elapsed since the previous update.
 Returns: None.
- */
+*/
 void powerup_orb_update(POWERUP_ORB *orb, float delta_seconds)
 {
     if (orb == NULL || orb->active)
