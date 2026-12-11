@@ -393,6 +393,10 @@ PROJECT_SOURCE_FILES ?= \
 # Define all object files from source files
 OBJS = $(patsubst %.c, $(SOURCES_PATH)/%.o, $(PROJECT_SOURCE_FILES))
 
+# Add Windows application icon
+ifeq ($(PLATFORM_OS),WINDOWS)
+    OBJS += resources/appIcon.o
+endif
 
 # Define processes to execute
 #------------------------------------------------------------------------------------------------
@@ -419,6 +423,11 @@ $(PROJECT_NAME): $(OBJS)
 %.o: %.c
 	$(CC) -c $< -o $@ $(CFLAGS) $(INCLUDE_PATHS) -D$(PLATFORM)
 
+# Compile Windows application icon
+ifeq ($(PLATFORM_OS),WINDOWS)
+resources/appIcon.o: resources/appIcon.rc resources/icon.ico
+	windres resources/appIcon.rc -O coff -o resources/appIcon.o
+endif
 
 # Clean everything
 clean:
