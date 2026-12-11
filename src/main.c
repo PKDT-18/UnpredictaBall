@@ -60,6 +60,12 @@ int main()
 
     // Initialization
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "UnpredictaBall");
+
+    // Set game window icon
+    Image icon = LoadImage("resources/icon.png");
+    SetWindowIcon(icon);
+    UnloadImage(icon);
+
     InitAudioDevice();
     init_game();
 
